@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="blue" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Research projects - L. Decreusefond</title><link rel="shortcut icon" href="../_static/tp_ipp.png"/><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Malliavin calculus" href="Malliavin/mall.html" /><link rel="prev" title="L. Decreusefond" href="../index.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Research - L. Decreusefond</title><link rel="shortcut icon" href="../_static/tp_ipp.png"/><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Stein’s method: how good is an approximation?" href="Stein/stein.html" /><link rel="prev" title="L. Decreusefond" href="../index.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
     <link media="print" rel="stylesheet" type="text/css" href="../_static/print.css?v=20ff2c19" />
     <link rel="stylesheet" type="text/css" href="../_static/vendor/inter/inter.css?v=e6ad012c" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=53914598" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=b39f8417" />
     
 <style>
 :root {
@@ -20,7 +20,7 @@
 }
 </style>
     
-  <meta property="og:type" content="website"/><meta property="og:title" content="Research projects"/>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Research"/>
     <meta name="twitter:card" content="summary"/>
   </head>
 <body><div class="sy-head">
@@ -61,10 +61,11 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">Research projects</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="Malliavin/mall.html">Malliavin calculus</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="Topology/topo.html">Point processes and topological algebra</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Research</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Stein/stein.html">Stein&#8217;s method: how good is an approximation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Malliavin/mall.html">Malliavin calculus: differentiating randomness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Topology/topo.html">Random points, shapes and holes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Networks/networks.html">Wireless networks</a></li>
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../Teaching/teaching.html">Enseignement</a><ul>
@@ -87,7 +88,29 @@ data-aria-dark="Switch to auto color mode">
     <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
       <i class="i-lucide close"></i>
     </button>
-    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#how-the-papers-fit-together">How the papers fit together</a><ul>
+<li><a class="reference internal" href="#from-random-walks-to-brownian-motion">From random walks to Brownian motion</a></li>
+<li><a class="reference internal" href="#when-one-event-outweighs-all-the-others">When one event outweighs all the others</a></li>
+<li><a class="reference internal" href="#records-and-extremes">Records and extremes</a></li>
+<li><a class="reference internal" href="#clouds-of-points">Clouds of points</a></li>
+<li><a class="reference internal" href="#groups-loops-and-hidden-causes">Groups, loops and hidden causes</a></li>
+<li><a class="reference internal" href="#events-which-trigger-other-events">Events which trigger other events</a></li>
+<li><a class="reference internal" href="#from-theory-to-antennas">From theory to antennas</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#all-the-papers-since-2020">All the papers since 2020</a><ul>
+<li><a class="reference internal" href="#id2">2026</a></li>
+<li><a class="reference internal" href="#id3">2025</a></li>
+<li><a class="reference internal" href="#id4">2024</a></li>
+<li><a class="reference internal" href="#id5">2023</a></li>
+<li><a class="reference internal" href="#id6">2022</a></li>
+<li><a class="reference internal" href="#id7">2021</a></li>
+<li><a class="reference internal" href="#id8">2020</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
   <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
   <main class="sy-main w-full max-sm:max-w-full print:pt-6">
@@ -103,7 +126,7 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">Research projects</strong>
+        <strong itemprop="name">Research</strong>
         <meta itemprop="position" content="2" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -116,15 +139,186 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="research-projects">
-<span id="research"></span><h1>Research projects<a class="headerlink" href="#research-projects" title="Link to this heading">#</a></h1>
-<div class="toctree-wrapper compound">
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="Malliavin/mall.html">Malliavin calculus</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Stein/stein.html">Stein’s method in functional settings</a></li>
-<li class="toctree-l1"><a class="reference internal" href="Topology/topo.html">Point processes and topological algebra</a></li>
-</ul>
+          <section id="research">
+<span id="id1"></span><h1>Research<a class="headerlink" href="#research" title="Link to this heading">#</a></h1>
+<p>I study randomness, and in particular what can be said with certainty about
+it. The summaries on these pages are written for readers who are not
+specialists. I hope that they will make you want to open the papers.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 home-cards docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-1 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Stein’s method</div>
+<p class="sd-card-text">We like to replace a complicated model by a simple one. How large is the error?</p>
 </div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="Stein/stein.html"><span class="doc">Stein’s method: how good is an approximation?</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Malliavin calculus</div>
+<p class="sd-card-text">What changes in a random result when we modify one of its ingredients?</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="Malliavin/mall.html"><span class="doc">Malliavin calculus: differentiating randomness</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Random points, shapes and holes</div>
+<p class="sd-card-text">Points which repel each other, networks made of groups, loops which look for holes.</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="Topology/topo.html"><span class="doc">Random points, shapes and holes</span></a></div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
+<div class="sd-card-body docutils">
+<div class="sd-card-title sd-font-weight-bold docutils">
+Wireless networks</div>
+<p class="sd-card-text">How many antennas, drones or satellites do we need when nothing is certain?</p>
+</div>
+<a class="sd-stretched-link sd-hide-link-text reference internal" href="Networks/networks.html"><span class="doc">Wireless networks</span></a></div>
+</div>
+</div>
+</div>
+<section id="how-the-papers-fit-together">
+<h2>How the papers fit together<a class="headerlink" href="#how-the-papers-fit-together" title="Link to this heading">#</a></h2>
+<section id="from-random-walks-to-brownian-motion">
+<h3>From random walks to Brownian motion<a class="headerlink" href="#from-random-walks-to-brownian-motion" title="Link to this heading">#</a></h3>
+<p>In 2020, we measured
+<a class="reference internal" href="Stein/stein.html#lipschitz"><span class="std std-ref">how fast a random walk starts to look like Brownian motion</span></a>.
+Since then, we have made the walk more and more realistic. We may
+<a class="reference internal" href="Stein/stein.html#paper-rough"><span class="std std-ref">record the areas it draws</span></a>,
+<a class="reference internal" href="Stein/stein.html#paper-weak"><span class="std std-ref">give it a memory</span></a> or
+<a class="reference internal" href="Stein/stein.html#paper-bridge"><span class="std std-ref">force it to come home</span></a>. In parallel, similar ideas were
+applied to <a class="reference internal" href="Stein/stein.html#paper-queue"><span class="std std-ref">queues</span></a>, and then to
+<a class="reference internal" href="Stein/stein.html#diffusive"><span class="std std-ref">a much larger class of systems</span></a>.</p>
+</section>
+<section id="when-one-event-outweighs-all-the-others">
+<h3>When one event outweighs all the others<a class="headerlink" href="#when-one-event-outweighs-all-the-others" title="Link to this heading">#</a></h3>
+<p>The bell curve is of no use for phenomena with huge values. We need
+<a class="reference internal" href="Stein/stein.html#paper-stable-clt"><span class="std std-ref">another limit</span></a>, and we have to consider it for
+<a class="reference internal" href="Stein/stein.html#paper-stable-fclt"><span class="std std-ref">trajectories with large jumps</span></a> and for
+<a class="reference internal" href="Stein/stein.html#paper-das"><span class="std std-ref">clouds of points</span></a>, with an application to
+<a class="reference internal" href="Networks/networks.html#paper-uav"><span class="std std-ref">swarms of drones</span></a>. The latest paper explains
+<a class="reference internal" href="Malliavin/mall.html#paper-lepage"><span class="std std-ref">how these wild random numbers are built from random points</span></a>,
+and what we gain from it.</p>
+</section>
+<section id="records-and-extremes">
+<h3>Records and extremes<a class="headerlink" href="#records-and-extremes" title="Link to this heading">#</a></h3>
+<p>Replace the sum of random numbers by the largest one: this is the world of
+floods and heat waves. It begins with <a class="reference internal" href="Stein/stein.html#paper-coupon"><span class="std std-ref">a children’s game</span></a>,
+goes on with <a class="reference internal" href="Stein/stein.html#paper-maxvec"><span class="std std-ref">several records at once</span></a> and relies on
+<a class="reference internal" href="Malliavin/mall.html#paper-maxfun"><span class="std std-ref">a general theory of records</span></a>. The starting point of this
+theory, to build everything from random points, is the same as
+<a class="reference internal" href="Malliavin/mall.html#paper-lepage"><span class="std std-ref">for sums with huge values</span></a>.</p>
+</section>
+<section id="clouds-of-points">
+<h3>Clouds of points<a class="headerlink" href="#clouds-of-points" title="Link to this heading">#</a></h3>
+<p>Some points repel each other. We learn
+<a class="reference internal" href="Topology/topo.html#simulationginibre"><span class="std std-ref">to draw them quickly</span></a>,
+<a class="reference internal" href="Topology/topo.html#paper-bergman"><span class="std std-ref">even when there are infinitely many of them</span></a>, and
+<a class="reference internal" href="Topology/topo.html#paper-repulsion"><span class="std std-ref">to recognize them on a real map</span></a>. Other ones form
+clusters, and we measure
+<a class="reference internal" href="Stein/stein.html#paper-cox"><span class="std std-ref">how far they are from the simplest model</span></a>.</p>
+</section>
+<section id="groups-loops-and-hidden-causes">
+<h3>Groups, loops and hidden causes<a class="headerlink" href="#groups-loops-and-hidden-causes" title="Link to this heading">#</a></h3>
+<p>A network is more than dots and lines. It may be
+<a class="reference internal" href="Topology/topo.html#paper-hypergraph"><span class="std std-ref">made of groups</span></a>, it may
+<a class="reference internal" href="Topology/topo.html#paper-simplicial"><span class="std std-ref">have holes</span></a>, and it may be ruled by
+<a class="reference internal" href="Malliavin/mall.html#paper-conditional"><span class="std std-ref">a cause that we do not see</span></a>.</p>
+</section>
+<section id="events-which-trigger-other-events">
+<h3>Events which trigger other events<a class="headerlink" href="#events-which-trigger-other-events" title="Link to this heading">#</a></h3>
+<p>Earthquakes and viral messages have something in common: each event makes the
+next ones more likely. We propose
+<a class="reference internal" href="Malliavin/mall.html#paper-invert"><span class="std std-ref">a new way to build the corresponding models</span></a>, and we
+study <a class="reference internal" href="Stein/stein.html#diffusive"><span class="std std-ref">their behaviour in the long run</span></a>.</p>
+</section>
+<section id="from-theory-to-antennas">
+<h3>From theory to antennas<a class="headerlink" href="#from-theory-to-antennas" title="Link to this heading">#</a></h3>
+<p>The way to engineering is short. A phone
+<a class="reference internal" href="Networks/networks.html#paper-blockage"><span class="std std-ref">in the shadow of a building</span></a>,
+<a class="reference internal" href="Networks/networks.html#paper-ris"><span class="std std-ref">a smart mirror on a wall</span></a>, an operator who has to
+<a class="reference internal" href="Networks/networks.html#paper-uplink"><span class="std std-ref">choose the size of a network</span></a> or
+<a class="reference internal" href="Networks/networks.html#paper-satellite"><span class="std std-ref">of a satellite</span></a>, antennas which
+<a class="reference internal" href="Networks/networks.html#paper-tdd"><span class="std std-ref">share a channel</span></a>: all of them are described by random points
+or random landscapes.</p>
+</section>
+</section>
+<section id="all-the-papers-since-2020">
+<h2>All the papers since 2020<a class="headerlink" href="#all-the-papers-since-2020" title="Link to this heading">#</a></h2>
+<p>The most recent first. Each title leads to a short summary and to the paper.</p>
+<section id="id2">
+<h3>2026<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Malliavin/mall.html#paper-lepage"><span class="std std-ref">Additive LePage representation and consequences</span></a></p></li>
+<li><p><a class="reference internal" href="Malliavin/mall.html#paper-conditional"><span class="std std-ref">Malliavin structure for conditionally independent random variables</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-weak"><span class="std std-ref">Stein’s functional method for weakly dependent random variables</span></a></p></li>
+<li><p><a class="reference internal" href="Networks/networks.html#paper-satellite"><span class="std std-ref">Statistically Robust Resource Block Allocation for Satellite Communications</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-stable-clt"><span class="std std-ref">New approaches to CLT for stable random variables</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-bridge"><span class="std std-ref">Rate of convergence of the conditioned random walk towards the Brownian bridge</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-coupon"><span class="std std-ref">Convergence rate for the coupon collector’s problem with Stein’s method</span></a></p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>2025<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Stein/stein.html#paper-cox"><span class="std std-ref">Quantitative Limit Theorems for Cox-Poisson and Cox-Binomial Point Processes</span></a></p></li>
+<li><p><a class="reference internal" href="Malliavin/mall.html#paper-maxfun"><span class="std std-ref">Functional analysis of multivariate max-stable distributions</span></a></p></li>
+<li><p><a class="reference internal" href="Topology/topo.html#paper-bergman"><span class="std std-ref">Optimal transport, determinantal point processes and the Bergman kernel</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-maxvec"><span class="std std-ref">Stein’s method for max-stable random vectors</span></a></p></li>
+<li><p><a class="reference internal" href="Malliavin/mall.html#paper-invert"><span class="std std-ref">Invertibility of functionals of the Poisson process and applications</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-stable-fclt"><span class="std std-ref">Rate of Convergence in the Functional Central Limit Theorem for Stable Processes</span></a></p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>2024<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Networks/networks.html#paper-ris"><span class="std std-ref">Performance analysis of a RIS-assisted communications</span></a></p></li>
+<li><p><a class="reference internal" href="Networks/networks.html#paper-uav"><span class="std std-ref">Modeling UAV Swarm Deployment Based on Sibuya Process</span></a></p></li>
+<li><p><a class="reference internal" href="Topology/topo.html#paper-simplicial"><span class="std std-ref">Random walks on simplicial complexes</span></a></p></li>
+<li><p><a class="reference internal" href="Topology/topo.html#paper-repulsion"><span class="std std-ref">Point Process Discrimination According to Repulsion</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#diffusive"><span class="std std-ref">Diffusive limits of Lipschitz functionals of Poisson measures</span></a></p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>2023<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Stein/stein.html#paper-das"><span class="std std-ref">Stein’s method for discrete alpha stable point processes</span></a></p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>2022<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Malliavin/mall.html#book-malliavin"><span class="std std-ref">Selected Topics in Malliavin Calculus. Chaos, Divergence and So Much More</span></a></p></li>
+<li><p><a class="reference internal" href="Networks/networks.html#paper-blockage"><span class="std std-ref">A User Centric Blockage Model for Wireless Networks</span></a></p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>2021<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Topology/topo.html#simulationginibre"><span class="std std-ref">Optimal transport between determinantal point processes and application to fast simulation</span></a></p></li>
+<li><p><a class="reference internal" href="Networks/networks.html#paper-uplink"><span class="std std-ref">Uplink Dimensioning Over Log-Normal Shadowing for OMA and NOMA Schemes</span></a></p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>2020<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference internal" href="Topology/topo.html#paper-hypergraph"><span class="std std-ref">Construction and Random Generation of Hypergraphs with Prescribed Degree and Dimension Sequences</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-queue"><span class="std std-ref">Stein’s method for diffusive limits of queueing processes</span></a></p></li>
+<li><p><a class="reference internal" href="Networks/networks.html#paper-tdd"><span class="std std-ref">Dynamic-TDD Interference Tractability Approaches and Performance Analysis in Macro-Cell and Small-Cell Deployments</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#lipschitz"><span class="std std-ref">Donsker’s theorem in Wasserstein-1 distance</span></a></p></li>
+<li><p><a class="reference internal" href="Stein/stein.html#paper-rough"><span class="std std-ref">Stein’s method for rough paths</span></a></p></li>
+</ul>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+</section>
 </section>
 
         </article><button class="back-to-top" type="button">
@@ -139,10 +333,10 @@ data-aria-dark="Switch to auto color mode">
         <span>Previous</span><div class="title">Home</div></div>
     </a>
   </div><div class="navigation-next">
-    <a href="Malliavin/mall.html">
+    <a href="Stein/stein.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">Malliavin calculus</div>
+        <div class="title">Stein’s method: how good is an approximation?</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>

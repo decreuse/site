@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="blue" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Point processes and topological algebra - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Enseignement" href="../../Teaching/teaching.html" /><link rel="prev" title="Stein’s method in functional settings" href="../Stein/stein.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Random points, shapes and holes - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Wireless networks" href="../Networks/networks.html" /><link rel="prev" title="Malliavin calculus: differentiating randomness" href="../Malliavin/mall.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
     <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b39f8417" />
     
 <style>
 :root {
@@ -20,7 +20,7 @@
 }
 </style>
     
-  <meta property="og:type" content="website"/><meta property="og:title" content="Point processes and topological algebra"/>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Random points, shapes and holes"/>
     <meta name="twitter:card" content="summary"/>
   </head>
 <body><div class="sy-head">
@@ -61,10 +61,11 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research projects</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Point processes and topological algebra</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Stein/stein.html">Stein&#8217;s method: how good is an approximation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus: differentiating randomness</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Random points, shapes and holes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Networks/networks.html">Wireless networks</a></li>
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../Teaching/teaching.html">Enseignement</a><ul>
@@ -88,11 +89,23 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
-<li><a class="reference internal" href="#my-list-of-publications-about-topological-algebra">My list of publications about topological algebra</a><ul>
-<li><a class="reference internal" href="#the-latest-publications">The latest publications</a></li>
+<li><a class="reference internal" href="#id1">2025</a><ul>
+<li><a class="reference internal" href="#points-which-flee-to-the-border">Points which flee to the border</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#optimal-transport-between-determinantal-point-processes-and-application-to-fast-simulation">Optimal transport between determinantal point processes and application to fast simulation</a></li>
+<li><a class="reference internal" href="#id2">2024</a><ul>
+<li><a class="reference internal" href="#a-loop-which-looks-for-holes">A loop which looks for holes</a></li>
+<li><a class="reference internal" href="#do-antennas-repel-each-other">Do antennas repel each other?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">2021</a><ul>
+<li><a class="reference internal" href="#drawing-points-which-repel-each-other">Drawing points which repel each other</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">2020</a><ul>
+<li><a class="reference internal" href="#random-networks-made-of-groups">Random networks made of groups</a></li>
+</ul>
+</li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -110,11 +123,11 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a itemprop="item" href="../research.html"><span itemprop="name">Research projects</span></a>
+        <a itemprop="item" href="../research.html"><span itemprop="name">Research</span></a>
         <span>/</span>
         <meta itemprop="position" content="2" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">Point processes and topological algebra</strong>
+        <strong itemprop="name">Random points, shapes and holes</strong>
         <meta itemprop="position" content="3" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -127,40 +140,160 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="module-Homology">
-<span id="point-processes-and-topological-algebra"></span><h1>Point processes and topological algebra<a class="headerlink" href="#module-Homology" title="Link to this heading">#</a></h1>
-<section id="my-list-of-publications-about-topological-algebra">
-<h2>My <a class="reference external" href="https://hal.archives-ouvertes.fr/search/index/?q=decreusefond&amp;submit=&amp;keyword_t=Homology&amp;sort=producedDate_tdate+desc">list of publications</a> about topological algebra<a class="headerlink" href="#my-list-of-publications-about-topological-algebra" title="Link to this heading">#</a></h2>
-<section id="the-latest-publications">
-<h3>The latest publications<a class="headerlink" href="#the-latest-publications" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Read more about <a class="reference internal" href="#simulationginibre"><span class="std std-ref">Optimal transport between determinantal point processes and application to fast simulation</span></a>.</p></li>
-</ul>
-<hr class="docutils" />
-</section>
-</section>
-<section id="optimal-transport-between-determinantal-point-processes-and-application-to-fast-simulation">
-<span id="simulationginibre"></span><h2>Optimal transport between determinantal point processes and application to fast simulation<a class="headerlink" href="#optimal-transport-between-determinantal-point-processes-and-application-to-fast-simulation" title="Link to this heading">#</a></h2>
-<p>The simulation of determinantal point processes by the classical algorithm introduced by <a class="reference external" href="https://projecteuclid.org/journals/probability-surveys/volume-3/issue-none/Determinantal-Processes-and-Independence/10.1214/154957806000000078.full">Hough et al.</a>  suffer from two flaws : a large number of rejections and a huge number of computations to obtain the densities. For radially symmetric determinantal point processes, like the <span class="math notranslate nohighlight">\(\beta\)</span>-Ginibre or Bergman processes, we show how to overcome these two difficulties and obtain  a fast approximate simulation.
-The errors are evaluated in Wasserstein distances and shown to be asymptotically evanescent. The code is freely available at <a class="reference external" href="https://gitlab.inria.fr/gmoro/point_process">https://gitlab.inria.fr/gmoro/point_process</a></p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<ul class="simple">
-<li><p><a class="reference external" href="https://hal.archives-ouvertes.fr/hal-02984323">Version HAL</a></p></li>
-</ul>
+          <section id="random-points-shapes-and-holes">
+<span id="module-Homology"></span><h1>Random points, shapes and holes<a class="headerlink" href="#random-points-shapes-and-holes" title="Link to this heading">#</a></h1>
+<p>Trees in a forest, antennas in a city, galaxies in the sky: a map is often a
+cloud of points. Some points attract each other, some keep their distance,
+others do not care. How can we tell the difference, and how can we simulate
+such clouds on a computer? This is the first subject of this page.</p>
+<p>The second one is the shape of the cloud. Draw a disc around each antenna. Is
+the city covered, or is there a hole without signal? Algebraic topology is the
+branch of mathematics which counts holes. When the points are random, it meets
+probability, and a lot of new questions arise. Some of them come from
+<a class="reference internal" href="../Networks/networks.html"><span class="doc">wireless networks</span></a>.</p>
+<p>The papers are listed below, the most recent first. Older ones are on
+<a class="reference external" href="https://hal.archives-ouvertes.fr/search/index/?q=decreusefond&amp;submit=&amp;keyword_t=Homology&amp;sort=producedDate_tdate+desc">HAL</a>.</p>
+<section id="id1">
+<h2>2025<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="points-which-flee-to-the-border">
+<span id="paper-bergman"></span><h3>Points which flee to the border<a class="headerlink" href="#points-which-flee-to-the-border" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Optimal transport, determinantal point processes and the Bergman kernel</strong></div>
+<div class="line">W. Driot, L. Decreusefond. Preprint, July 2025, new version in March 2026.</div>
+<div class="line"><a class="reference external" href="https://arxiv.org/abs/2507.08204">Read it on arXiv</a></div>
 </div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"> <span class="nd">@article</span><span class="p">{</span><span class="n">decreusefond_moroz_2021</span><span class="p">,</span>
-</span><span data-line="2"><span class="n">author</span> <span class="o">=</span> <span class="p">{</span><span class="n">Laurent</span> <span class="n">Decreusefond</span> <span class="ow">and</span> <span class="n">Guillaume</span> <span class="n">Moroz</span><span class="p">},</span>
-</span><span data-line="3"><span class="n">title</span> <span class="o">=</span> <span class="p">{</span><span class="n">Optimal</span> <span class="n">transport</span> <span class="n">between</span> <span class="n">determinantal</span> <span class="n">point</span> <span class="n">processes</span> <span class="ow">and</span> <span class="n">application</span> <span class="n">to</span> <span class="n">fast</span> <span class="n">simulation</span><span class="p">},</span>
-</span><span data-line="4"><span class="n">journal</span> <span class="o">=</span> <span class="p">{</span><span class="n">Modern</span> <span class="n">Stochastics</span><span class="p">:</span> <span class="n">Theory</span> <span class="ow">and</span> <span class="n">Applications</span><span class="p">},</span>
-</span><span data-line="5"><span class="n">volume</span> <span class="o">=</span> <span class="p">{</span><span class="mi">8</span><span class="p">},</span>
-</span><span data-line="6"><span class="n">number</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">},</span>
-</span><span data-line="7"><span class="n">year</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2021</span><span class="p">},</span>
-</span><span data-line="8"><span class="n">pages</span> <span class="o">=</span> <span class="p">{</span><span class="mi">209</span><span class="o">--</span><span class="mi">237</span><span class="p">},</span>
-</span><span data-line="9"><span class="n">doi</span> <span class="o">=</span> <span class="p">{</span><span class="mf">10.15559</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">VMSTA180</span><span class="p">},</span>
-</span><span data-line="10"><span class="n">issn</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2351</span><span class="o">-</span><span class="mi">6046</span><span class="p">}}</span>
+<p>Some points do not like one another. Particles with the same electric charge
+or trees which compete for light keep their distance. Mathematicians have a
+family of models for this behaviour, and some of them are related to amazingly
+different questions. The one we look at here describes the zeros of a random
+series, and all its points live in a disc. They repel each other so strongly
+that they crowd near the border, and there are infinitely many of them. So,
+how can we draw a picture on a computer? We need to forget some of them. We
+show how many points must be kept for the picture to be faithful, and we bound
+the error. We also explain why some natural ideas, like drawing the border
+only, are bound to fail.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#simulationginibre"><span class="std std-ref">Drawing points which repel each other</span></a>,
+<a class="reference internal" href="#paper-repulsion"><span class="std std-ref">Do antennas repel each other?</span></a>.</p>
+</section>
+</section>
+<section id="id2">
+<h2>2024<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="a-loop-which-looks-for-holes">
+<span id="paper-simplicial"></span><h3>A loop which looks for holes<a class="headerlink" href="#a-loop-which-looks-for-holes" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Random walks on simplicial complexes</strong></div>
+<div class="line">T. Bonis, L. Decreusefond, V. C. Tran, Z. I. Zhang. Preprint, 2024.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04544608">Read it on HAL</a></div>
+</div>
+<p>A walker who wanders at random in a network ends up knowing it well. This is
+the idea behind the first version of Google, which ranked the pages of the web
+by the number of visits of such a walker. But a walker who jumps from a point
+to another one does not see holes. Yet holes matter. They are the areas
+without signal in a mobile network, or the cavities of a molecule. In this
+work, the walker is replaced by a loop, like a rubber band lying on a surface
+made of triangles. At each step, the loop slips over a triangle. If there is
+no hole, then it may shrink to a point. Otherwise, it remains stuck around the
+hole, and betrays it. We study how this loop moves, what it becomes when the
+triangles are tiny, and how to use it to detect holes.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-hypergraph"><span class="std std-ref">Random networks made of groups</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-conditional"><span class="std std-ref">When a hidden cause links everything</span></a>,
+<a class="reference internal" href="../Networks/networks.html#paper-blockage"><span class="std std-ref">The shadow of buildings</span></a>.</p>
+</section>
+<section id="do-antennas-repel-each-other">
+<span id="paper-repulsion"></span><h3>Do antennas repel each other?<a class="headerlink" href="#do-antennas-repel-each-other" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Point Process Discrimination According to Repulsion</strong></div>
+<div class="line">H. Adrat, L. Decreusefond. Computo, 2024.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04478587">Read it on HAL</a></div>
+</div>
+<p>Look at a map of the mobile phone antennas in Paris. Have they been placed at
+random, or does each one keep away from the others? The eye cannot tell, and
+there is only one map, hence no way to compute an average. We propose a test
+based on geometry. Give to each antenna the area which is closer to it than to
+any other one. If the antennas repel each other, then these areas are rounder.
+It is thus sufficient to measure how round they are. Trained on simulated
+maps, our test finds the right answer in about 85% of the cases, with only the
+five areas in the centre of the map. For the true antennas, the verdict is
+most often that they do repel each other. The article is published in a
+journal dedicated to reproducible research, so that the computations can be
+inspected.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#simulationginibre"><span class="std std-ref">Drawing points which repel each other</span></a>,
+<a class="reference internal" href="../Stein/stein.html#paper-cox"><span class="std std-ref">How random is a cloud of points?</span></a>,
+<a class="reference internal" href="../Networks/networks.html#paper-tdd"><span class="std std-ref">A reversible lane for data</span></a>.</p>
+</section>
+</section>
+<section id="id3">
+<h2>2021<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="drawing-points-which-repel-each-other">
+<span id="simulationginibre"></span><h3>Drawing points which repel each other<a class="headerlink" href="#drawing-points-which-repel-each-other" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Optimal transport between determinantal point processes and application to fast simulation</strong></div>
+<div class="line">L. Decreusefond, G. Moroz. Modern Stochastics: Theory and Applications, 8, 2021.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-02984323">Read it on HAL</a> | <a class="reference external" href="https://gitlab.inria.fr/gmoro/point_process">get the code</a></div>
+</div>
+<p>Points scattered independently of one another leave large gaps and form
+clusters. Points which repel each other cover the space in a much more even
+way. This makes them attractive to model particles or antennas, and to pick a
+varied sample from a large set of data. Unfortunately, the usual algorithm
+which generates them is slow. A lot of points are proposed and then rejected,
+and each trial is costly. For models which look the same in all directions, we
+show how to avoid both problems at the price of a small error. Optimal
+transport, the art of moving a pile of sand at the lowest cost, tells us that
+this error becomes negligible. The program is freely available.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-bergman"><span class="std std-ref">Points which flee to the border</span></a>,
+<a class="reference internal" href="#paper-repulsion"><span class="std std-ref">Do antennas repel each other?</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">For specialists: the abstract and BibTeX</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The simulation of determinantal point processes by the classical algorithm
+introduced by <a class="reference external" href="https://projecteuclid.org/journals/probability-surveys/volume-3/issue-none/Determinantal-Processes-and-Independence/10.1214/154957806000000078.full">Hough et al.</a>
+suffers from two flaws: a large number of rejections and a huge number of
+computations to obtain the densities. For radially symmetric determinantal point
+processes, like the <span class="math notranslate nohighlight">\(\beta\)</span>-Ginibre or Bergman processes, we show how to
+overcome these two difficulties and obtain a fast approximate simulation. The
+errors are evaluated in Wasserstein distances and shown to be asymptotically
+evanescent.</p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nc">@article</span><span class="p">{</span><span class="nl">decreusefond_moroz_2021</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">  </span><span class="na">author</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{Laurent Decreusefond and Guillaume Moroz}</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="na">title</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{Optimal transport between determinantal point processes and application to fast simulation}</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Modern Stochastics: Theory and Applications}</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">  </span><span class="na">volume</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{8}</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">  </span><span class="na">number</span><span class="w">  </span><span class="p">=</span><span class="w"> </span><span class="s">{2}</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">  </span><span class="na">year</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2021}</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">  </span><span class="na">pages</span><span class="w">   </span><span class="p">=</span><span class="w"> </span><span class="s">{209--237}</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">  </span><span class="na">doi</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{10.15559/21-VMSTA180}</span><span class="p">,</span>
+</span><span data-line="10"><span class="w">  </span><span class="na">issn</span><span class="w">    </span><span class="p">=</span><span class="w"> </span><span class="s">{2351-6046}</span><span class="p">}</span>
 </span></pre></div>
 </div>
+</div>
+</details></section>
+</section>
+<section id="id4">
+<h2>2020<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="random-networks-made-of-groups">
+<span id="paper-hypergraph"></span><h3>Random networks made of groups<a class="headerlink" href="#random-networks-made-of-groups" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Construction and Random Generation of Hypergraphs with Prescribed Degree and Dimension Sequences</strong></div>
+<div class="line">N. A. Arafat, D. Basu, L. Decreusefond, S. Bressan. DEXA, 2020.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-02541206">Read it on HAL</a></div>
+</div>
+<p>A social network is usually drawn as dots joined by lines. But a research
+paper may have five authors, and a group chat may have thirty members. A line
+between two dots is not enough to describe them, and we need networks made of
+groups, called hypergraphs. To know whether a real network is special, we must
+compare it with a random one of the same kind: everybody belongs to as many
+groups as in reality, and the groups have the same sizes. It is not so easy to
+generate. We give an algorithm which does it and which is proved to be
+correct. It may create any network of this kind. In our experiments, it gives
+estimates of the properties of networks which are stable and accurate.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-simplicial"><span class="std std-ref">A loop which looks for holes</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-conditional"><span class="std std-ref">When a hidden cause links everything</span></a>.</p>
+</section>
 </section>
 </section>
 
@@ -170,16 +303,16 @@ The errors are evaluated in Wasserstein distances and shown to be asymptotically
   </svg>
   <span>Back to top</span>
 </button><div class="navigation flex print:hidden"><div class="navigation-prev">
-    <a href="../Stein/stein.html">
+    <a href="../Malliavin/mall.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">Stein’s method in functional settings</div></div>
+        <span>Previous</span><div class="title">Malliavin calculus: differentiating randomness</div></div>
     </a>
   </div><div class="navigation-next">
-    <a href="../../Teaching/teaching.html">
+    <a href="../Networks/networks.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">Enseignement</div>
+        <div class="title">Wireless networks</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>

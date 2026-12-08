@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Wireless networks - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Enseignement" href="../../Teaching/teaching.html" /><link rel="prev" title="Random points, shapes and holes" href="../Topology/topo.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b39f8417" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Wireless networks"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../research.html">Research</a></li><li class="link"><a href="../../Teaching/teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Stein/stein.html">Stein&#8217;s method: how good is an approximation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus: differentiating randomness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Topology/topo.html">Random points, shapes and holes</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Wireless networks</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Teaching/teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/UM6P/emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/UM6P/calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#id1">2026</a><ul>
+<li><a class="reference internal" href="#how-much-capacity-should-we-send-to-space">How much capacity should we send to space?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">2024</a><ul>
+<li><a class="reference internal" href="#mirrors-for-mobile-phones">Mirrors for mobile phones</a></li>
+<li><a class="reference internal" href="#swarms-of-drones">Swarms of drones</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">2022</a><ul>
+<li><a class="reference internal" href="#the-shadow-of-buildings">The shadow of buildings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">2021</a><ul>
+<li><a class="reference internal" href="#choosing-the-right-size-for-a-network">Choosing the right size for a network</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">2020</a><ul>
+<li><a class="reference internal" href="#a-reversible-lane-for-data">A reversible lane for data</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../research.html"><span itemprop="name">Research</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Wireless networks</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="wireless-networks">
+<h1>Wireless networks<a class="headerlink" href="#wireless-networks" title="Link to this heading">#</a></h1>
+<p>Where will the users be tomorrow? Where are the obstacles, and which antennas
+will disturb each other? Nobody knows, but an operator has to decide today how
+many antennas, drones or satellites must be bought. Probability is the natural
+tool to make such decisions, and the recipe is always the same: we describe
+the network by a random cloud of points, and then we look for a formula which
+is simple enough to be used by an engineer.</p>
+<p>These papers apply the theory which is developed on the other pages, about
+<a class="reference internal" href="../Topology/topo.html"><span class="doc">clouds of points</span></a> and <a class="reference internal" href="../Stein/stein.html"><span class="doc">the quality of
+approximations</span></a>. Conversely, several theoretical questions
+were born here.</p>
+<p>The papers are listed below, the most recent first.</p>
+<section id="id1">
+<h2>2026<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="how-much-capacity-should-we-send-to-space">
+<span id="paper-satellite"></span><h3>How much capacity should we send to space?<a class="headerlink" href="#how-much-capacity-should-we-send-to-space" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Statistically Robust Resource Block Allocation for Satellite Communications</strong></div>
+<div class="line">C. Manapragada, L. Decreusefond, P. Martins. Preprint, June 2026.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-05638541">Read it on HAL</a></div>
+</div>
+<p>Once a satellite has been launched, it is too late to find out that it is too
+small. And if it is too large, a lot of money has been wasted. The main
+unknown is the weather. Rain and clouds weaken the signal, so that every
+customer under the clouds needs more resources at the same time. How far do
+the customers suffer together? Nobody knows precisely, and this matters a lot.
+In one of our scenarios, the capacity which is required increases by about one
+half when bad conditions extend over the whole area instead of a few streets.
+We propose two ways to choose the capacity when this is taken into account.
+The first one relies on simulations. The second one is a formula which is
+cautious by design: it never underestimates the risk of overload.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-uplink"><span class="std std-ref">Choosing the right size for a network</span></a>,
+<a class="reference internal" href="#paper-uav"><span class="std std-ref">Swarms of drones</span></a>.</p>
+</section>
+</section>
+<section id="id2">
+<h2>2024<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="mirrors-for-mobile-phones">
+<span id="paper-ris"></span><h3>Mirrors for mobile phones<a class="headerlink" href="#mirrors-for-mobile-phones" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Performance analysis of a RIS-assisted communications</strong></div>
+<div class="line">H. Adrat, L. Decreusefond, P. Martins. Valuetools, 2024.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04665847">Read it on HAL</a></div>
+</div>
+<p>The waves which will be used by the next generations of mobile phones carry a
+lot of data, but a bus or a tree is enough to stop them. Engineers have had an
+elegant idea, which is to cover some walls with smart mirrors. They reflect
+the signal towards the user, around the obstacle. Before covering our cities
+with such devices, it would be wise to know whether they are worth it. We
+consider a simplified street, with obstacles and phones placed at random along
+a line and a mirror on the side of a building. This is simple enough for the
+calculations to be possible. We can then compute the probability that a phone
+is well served, with all the other communications taken into account.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-blockage"><span class="std std-ref">The shadow of buildings</span></a>,
+<a class="reference internal" href="../Stein/stein.html#paper-cox"><span class="std std-ref">How random is a cloud of points?</span></a>.</p>
+</section>
+<section id="swarms-of-drones">
+<span id="paper-uav"></span><h3>Swarms of drones<a class="headerlink" href="#swarms-of-drones" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Modeling UAV Swarm Deployment Based on Sibuya Process</strong></div>
+<div class="line">B. Liu, H. Hu, L. Decreusefond, H. Zhao. IEEE Communications Letters, 2024.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04665853">Read it on HAL</a></div>
+</div>
+<p>When a concert gathers fifty thousand people, the usual antennas are
+overwhelmed. A swarm of drones may come to the rescue and bring additional
+capacity where it is needed. How many drones should we plan? The population is
+spread very unevenly, with a few huge crowds and a lot of small groups, and
+the swarms should be as well. The usual models do not allow for such
+differences. They underestimate how much the drones disturb one another, and
+they recommend too few of them. We use instead a model in which the size of a
+swarm may be huge. It comes from our theoretical work on stable clouds of
+points, and it is still simple enough to obtain formulas for the quality of
+service.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="../Stein/stein.html#paper-das"><span class="std std-ref">Crowds of unpredictable size</span></a>,
+<a class="reference internal" href="#paper-satellite"><span class="std std-ref">How much capacity should we send to space?</span></a>.</p>
+</section>
+</section>
+<section id="id3">
+<h2>2022<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="the-shadow-of-buildings">
+<span id="paper-blockage"></span><h3>The shadow of buildings<a class="headerlink" href="#the-shadow-of-buildings" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>A User Centric Blockage Model for Wireless Networks</strong></div>
+<div class="line">F. Baccelli, B. Liu, L. Decreusefond, R. Song. IEEE Transactions on Wireless Communications, 2022.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-03646854">Read it on HAL</a></div>
+</div>
+<p>Stand in a street and look around: the building in front of you hides a whole
+part of the city. For a phone, this is a nuisance and a blessing. The building
+stops the signal of some antennas, but also the interference from many others.
+All the antennas in its shadow disappear together, and this fact is neglected
+by most of the models. We look at the city from the point of view of the
+phone. We follow the directions around it, and divide them again and again as
+we look further away, since a nearby obstacle hides more than a distant one.
+We can then compute the quality of the signal. Moreover, we show that these
+shadows may be turned into an advantage: a phone which finds a blocked
+direction learns something on the neighbouring ones, hence it may find a good
+antenna faster.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-ris"><span class="std std-ref">Mirrors for mobile phones</span></a>,
+<a class="reference internal" href="../Topology/topo.html#paper-simplicial"><span class="std std-ref">A loop which looks for holes</span></a>.</p>
+</section>
+</section>
+<section id="id4">
+<h2>2021<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="choosing-the-right-size-for-a-network">
+<span id="paper-uplink"></span><h3>Choosing the right size for a network<a class="headerlink" href="#choosing-the-right-size-for-a-network" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Uplink Dimensioning Over Log-Normal Shadowing for OMA and NOMA Schemes</strong></div>
+<div class="line">B. Liu, P. Martins, L. Decreusefond, J.-S. Gomez, R. Song. IEEE Transactions on Vehicular Technology, 2021.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-03199625">Read it on HAL</a></div>
+</div>
+<p>When you send a photo, your phone needs a slice of the radio spectrum, which
+is rare and expensive. An operator must buy enough of it, so that nearly
+everybody is served, but not too much. We study this problem for two ways of
+sharing the spectrum. In the first one, each phone has its own slice. In the
+second one, several phones use the same slice and the antenna has to
+disentangle their voices. The users who are actually served are not spread
+evenly, so that the standard model is questionable. We prove that, in the
+limit, their positions are nevertheless as simple as possible. Thanks to this
+result, we obtain the number of slices which are required, and bounds which
+are quick to compute.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-satellite"><span class="std std-ref">How much capacity should we send to space?</span></a>,
+<a class="reference internal" href="../Stein/stein.html#paper-cox"><span class="std std-ref">How random is a cloud of points?</span></a>,
+<a class="reference internal" href="../Stein/stein.html#paper-queue"><span class="std std-ref">How far is a queue from its idealized version?</span></a>.</p>
+</section>
+</section>
+<section id="id5">
+<h2>2020<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="a-reversible-lane-for-data">
+<span id="paper-tdd"></span><h3>A reversible lane for data<a class="headerlink" href="#a-reversible-lane-for-data" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Dynamic-TDD Interference Tractability Approaches and Performance Analysis in Macro-Cell and Small-Cell Deployments</strong></div>
+<div class="line">J. Rachad, R. Nasri, L. Decreusefond. Annals of Telecommunications, 2020.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-02623938">Read it on HAL</a></div>
+</div>
+<p>On some bridges, the central lane is open in one direction in the morning and
+in the other one in the evening. Mobile networks may do the same: the same
+channel carries the data to the phones or from the phones, according to the
+needs. The trouble is that each antenna makes its own choice. If one of them
+is sending while its neighbour is listening, the first one covers the voice of
+the phones that the second one tries to hear. Is it worth it? We construct a
+model of this interference, both for large antennas and for dense networks of
+small ones. We compute the quality of the signal at each place, in both
+directions, and compare this flexible system with the traditional one.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-uplink"><span class="std std-ref">Choosing the right size for a network</span></a>,
+<a class="reference internal" href="../Topology/topo.html#paper-repulsion"><span class="std std-ref">Do antennas repel each other?</span></a>.</p>
+</section>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../Topology/topo.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Random points, shapes and holes</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../../Teaching/teaching.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Enseignement</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script></body>
+</html>

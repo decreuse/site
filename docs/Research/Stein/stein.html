@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="blue" data-content_root="../../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Stein’s method in functional settings - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Point processes and topological algebra" href="../Topology/topo.html" /><link rel="prev" title="Malliavin calculus" href="../Malliavin/mall.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Stein’s method: how good is an approximation? - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Malliavin calculus: differentiating randomness" href="../Malliavin/mall.html" /><link rel="prev" title="Research" href="../research.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
@@ -11,7 +11,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
     <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
     <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=b39f8417" />
     
 <style>
 :root {
@@ -20,7 +20,7 @@
 }
 </style>
     
-  <meta property="og:type" content="website"/><meta property="og:title" content="Stein’s method in functional settings"/>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Stein’s method: how good is an approximation?"/>
     <meta name="twitter:card" content="summary"/>
   </head>
 <body><div class="sy-head">
@@ -61,10 +61,11 @@ data-aria-dark="Switch to auto color mode">
     <div class="sy-lside-inner md:sticky">
       <div class="sy-scrollbar p-6">
         <div class="globaltoc" data-expand-depth="1"><ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research projects</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Stein&#8217;s method in functional settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../Topology/topo.html">Point processes and topological algebra</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Stein&#8217;s method: how good is an approximation?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus: differentiating randomness</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Topology/topo.html">Random points, shapes and holes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Networks/networks.html">Wireless networks</a></li>
 </ul>
 </li>
 <li class="toctree-l1 _expand"><a class="reference internal" href="../../Teaching/teaching.html">Enseignement</a><ul>
@@ -88,13 +89,37 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
-<li><a class="reference internal" href="#my-list-of-publications-about-stein-s-method">My list of publications about Stein&#8217;s method</a><ul>
-<li><a class="reference internal" href="#the-latest-publications">The latest publications</a></li>
+<li><a class="reference internal" href="#id1">2026</a><ul>
+<li><a class="reference internal" href="#random-walks-with-a-memory">Random walks with a memory</a></li>
+<li><a class="reference internal" href="#when-the-bell-curve-fails">When the bell curve fails</a></li>
+<li><a class="reference internal" href="#a-random-walk-which-has-to-come-home">A random walk which has to come home</a></li>
+<li><a class="reference internal" href="#how-many-packets-to-complete-the-sticker-album">How many packets to complete the sticker album?</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#diffusive-limits-of-lipschitz-functionals-of-poisson-measures">Diffusive limits of Lipschitz functionals of Poisson measures</a></li>
-<li><a class="reference internal" href="#donsker-theorem-in-wasserstein-1-distance">Donsker theorem in Wasserstein-1 distance</a></li>
+<li><a class="reference internal" href="#id2">2025</a><ul>
+<li><a class="reference internal" href="#how-random-is-a-cloud-of-points">How random is a cloud of points?</a></li>
+<li><a class="reference internal" href="#several-records-at-once">Several records at once</a></li>
+<li><a class="reference internal" href="#paths-with-large-jumps">Paths with large jumps</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">2024</a><ul>
+<li><a class="reference internal" href="#one-theorem-many-models">One theorem, many models</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">2023</a><ul>
+<li><a class="reference internal" href="#crowds-of-unpredictable-size">Crowds of unpredictable size</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">2020</a><ul>
+<li><a class="reference internal" href="#how-far-is-a-queue-from-its-idealized-version">How far is a queue from its idealized version?</a></li>
+<li><a class="reference internal" href="#from-coin-tossing-to-brownian-motion">From coin tossing to Brownian motion</a></li>
+<li><a class="reference internal" href="#not-only-where-you-are-but-also-how-you-came">Not only where you are but also how you came</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#before-2020">Before 2020</a><ul>
 <li><a class="reference internal" href="#functional-poisson-approximation">Functional Poisson approximation</a></li>
+</ul>
+</li>
 </ul>
 </div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
@@ -112,11 +137,11 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a itemprop="item" href="../research.html"><span itemprop="name">Research projects</span></a>
+        <a itemprop="item" href="../research.html"><span itemprop="name">Research</span></a>
         <span>/</span>
         <meta itemprop="position" content="2" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">Stein’s method in functional settings</strong>
+        <strong itemprop="name">Stein’s method: how good is an approximation?</strong>
         <meta itemprop="position" content="3" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -129,96 +154,379 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="stein-s-method-in-functional-settings">
-<span id="module-Stein"></span><h1>Stein’s method in functional settings<a class="headerlink" href="#stein-s-method-in-functional-settings" title="Link to this heading">#</a></h1>
-<section id="my-list-of-publications-about-stein-s-method">
-<h2>My <a class="reference external" href="https://hal.archives-ouvertes.fr/search/index/?q=decreusefond&amp;keyword_t=Stein&amp;sort=producedDate_tdate+desc&amp;lang=en">list of publications</a> about Stein’s method<a class="headerlink" href="#my-list-of-publications-about-stein-s-method" title="Link to this heading">#</a></h2>
-<p>The Wasserstein-1 distance between too probability measures on a space <span class="math notranslate nohighlight">\(E\)</span> is defined as</p>
+          <section id="stein-s-method-how-good-is-an-approximation">
+<span id="module-Stein"></span><h1>Stein’s method: how good is an approximation?<a class="headerlink" href="#stein-s-method-how-good-is-an-approximation" title="Link to this heading">#</a></h1>
+<p>Many random phenomena look alike when they are seen from far enough. The sum
+of a lot of small random effects follows the bell curve, a long random walk
+looks like Brownian motion, and rare events occur as if they were ruled by the
+Poisson law. These results are precious because the limit is much simpler than
+the original model. However, they do not say how large the error is when we
+replace one by the other.</p>
+<p>Stein’s method, invented by Charles Stein in the seventies, computes this
+error. The idea is to find a random motion for which the limit is an
+equilibrium. If this motion hardly disturbs our model, then the model is close
+to the limit. Most of my papers on the subject extend this idea from numbers
+to richer objects: whole trajectories, clouds of points, records. This is
+where <a class="reference internal" href="../Malliavin/mall.html"><span class="doc">Malliavin calculus</span></a> enters the scene, since it
+gives the tools to do the calculations.</p>
+<p>The papers are listed below, the most recent first. Older ones are on
+<a class="reference external" href="https://hal.archives-ouvertes.fr/search/index/?q=decreusefond&amp;keyword_t=Stein&amp;sort=producedDate_tdate+desc&amp;lang=en">HAL</a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">For specialists: which distance, which method?</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">The Wasserstein-1 distance between two probability measures on a space <span class="math notranslate nohighlight">\(E\)</span> is
+defined as</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\sup_{F\in \text{Lip}_1(E)} \left(\int_E F \ d\mu-\int_E F\ d\, \nu\right)\]</div>
 </div>
-<p>It was realized relatively recently that Malliavin can be greatly helpful to make the necessary computations. For details on the so-called Stein-Dirichlet-Malliavin method, please read <a class="reference download external" download="" href="https://hal.archives-ouvertes.fr/hal-01148692v1"><code class="xref download docutils literal notranslate"><span class="pre">this</span> <span class="pre">paper</span></code></a></p>
-<section id="the-latest-publications">
-<h3>The latest publications<a class="headerlink" href="#the-latest-publications" title="Link to this heading">#</a></h3>
-<ul class="simple">
-<li><p>Read more about <a class="reference internal" href="#diffusive"><span class="std std-ref">Diffusive limits of Lipschitz functionals of Poisson measures</span></a>.</p></li>
-<li><p>Read more about <a class="reference internal" href="#lipschitz"><span class="std std-ref">Donsker’s theorem in Wassersten-1 distance</span></a>.</p></li>
-<li><p>Read more about <a class="reference internal" href="#poisson"><span class="std std-ref">Functional Poisson approximation</span></a>.</p></li>
-</ul>
-<hr class="docutils" />
-</section>
-</section>
-<section id="diffusive-limits-of-lipschitz-functionals-of-poisson-measures">
-<span id="diffusive"></span><h2>Diffusive limits of Lipschitz functionals of Poisson measures<a class="headerlink" href="#diffusive-limits-of-lipschitz-functionals-of-poisson-measures" title="Link to this heading">#</a></h2>
-<p>The Wasserstein-1 distance is by definition, stable with respect to Lipschitz transformations. We show that diffusion approximations can be obtained as such transformations of the Donsker’s theorem for renormalized Poisson process. This yields convergence rate to limiting processes which are not Gaussian.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<ul class="simple">
-<li><p>ArXiv : 2107.05339</p></li>
-</ul>
+<p class="sd-card-text">It was realized relatively recently that Malliavin calculus can be greatly helpful to
+make the necessary computations. For details on the so-called
+Stein-Dirichlet-Malliavin method, please read
+<a class="reference external" href="https://hal.science/hal-01148692">this paper</a>.</p>
 </div>
-<hr class="docutils" />
+</details><section id="id1">
+<h2>2026<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<section id="random-walks-with-a-memory">
+<span id="paper-weak"></span><h3>Random walks with a memory<a class="headerlink" href="#random-walks-with-a-memory" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Stein’s functional method for weakly dependent random variables</strong></div>
+<div class="line">L. Coutin, S. D. Kebe, L. Decreusefond. Preprint, September 2026.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-05755223">Read it on HAL</a></div>
+</div>
+<p>Toss a coin many times, take a step to the right for heads and a step to the
+left for tails. Seen from far away, your path looks like Brownian motion, the
+erratic dance of a grain of pollen in water. This is one of the great theorems
+of probability, but it assumes that each step ignores the previous ones. Real
+data are not so forgetful. Today’s temperature or stock price has something to
+do with yesterday’s. In this paper, the steps may depend on the past as long
+as this memory fades with time. We show that the path still looks like
+Brownian motion, and we compute how many steps are needed for the resemblance
+to be good. The trick is to cut the path into long blocks separated by gaps,
+so that two different blocks have almost forgotten each other. Memory has a
+price: the speed we obtain is slower than the one we know for independent
+steps.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#lipschitz"><span class="std std-ref">From coin tossing to Brownian motion</span></a>,
+<a class="reference internal" href="#paper-bridge"><span class="std std-ref">A random walk which has to come home</span></a>,
+<a class="reference internal" href="#diffusive"><span class="std std-ref">One theorem, many models</span></a>.</p>
 </section>
-<section id="donsker-theorem-in-wasserstein-1-distance">
-<span id="lipschitz"></span><h2>Donsker theorem in Wasserstein-1 distance<a class="headerlink" href="#donsker-theorem-in-wasserstein-1-distance" title="Link to this heading">#</a></h2>
-<p><strong>Abstract:</strong>
-In previous papers <a class="reference download external" download="" href="https://hal.archives-ouvertes.fr/hal-01551694v3"><code class="xref download docutils literal notranslate"><span class="pre">hal-01551694</span></code></a> and <a class="reference download external" download="" href="https://hal.archives-ouvertes.fr/hal-00717812"><code class="xref download docutils literal notranslate"><span class="pre">hal-00717812</span></code></a>, we analyzed the rate of convergence of a random walk</p>
+<section id="when-the-bell-curve-fails">
+<span id="paper-stable-clt"></span><h3>When the bell curve fails<a class="headerlink" href="#when-the-bell-curve-fails" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>New approaches to CLT for stable random variables</strong></div>
+<div class="line">L. Coutin, L. Decreusefond, L. Huang. Preprint, 2026.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-05568483">Read it on HAL</a></div>
+</div>
+<p>The bell curve appears as soon as we add up a large number of small random
+effects. There is a condition, often forgotten: none of these effects can be
+huge. Yet huge values do exist. A single earthquake may cost more than all the
+other ones of the century, and a few videos gather most of the views on the
+Internet. In such situations, the sum does not follow the bell curve any more.
+It follows another law, called stable, for which the average or the spread may
+not even make sense. The theorem which plays the role of the central limit
+theorem in this wilder world is the subject of this paper, for which we
+propose new approaches. It is the starting point of a series: one sequel deals
+with whole trajectories, another one with the structure of the stable laws
+themselves.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-stable-fclt"><span class="std std-ref">Paths with large jumps</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-lepage"><span class="std std-ref">Taming the wildest random numbers</span></a>,
+<a class="reference internal" href="#paper-das"><span class="std std-ref">Crowds of unpredictable size</span></a>.</p>
+</section>
+<section id="a-random-walk-which-has-to-come-home">
+<span id="paper-bridge"></span><h3>A random walk which has to come home<a class="headerlink" href="#a-random-walk-which-has-to-come-home" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Rate of convergence of the conditioned random walk towards the Brownian bridge</strong></div>
+<div class="line">L. Decreusefond, A. Jacquet. Preprint, January 2026.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-05460502">Read it on HAL</a></div>
+</div>
+<p>Imagine a walker who moves at random but who must be back at the starting
+point at a given time. From far away, the path looks like a Brownian bridge,
+that is a Brownian motion attached at both ends. This object is more common
+than it seems. It tells how far a survey of a thousand people may be from the
+whole population, and it is at the heart of a very popular statistical test,
+the Kolmogorov-Smirnov test, which decides whether data agree with a model.
+Here, we estimate how fast these two examples approach the bridge. The
+obligation to come home is the difficulty, since it ties all the steps
+together. Our remedy is to observe that, until shortly before the end, the
+bridge is an ordinary Brownian motion in which some paths are given more
+weight than others. The last moments are treated apart, because there is no
+time left to go far.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#lipschitz"><span class="std std-ref">From coin tossing to Brownian motion</span></a>,
+<a class="reference internal" href="#paper-weak"><span class="std std-ref">Random walks with a memory</span></a>.</p>
+</section>
+<section id="how-many-packets-to-complete-the-sticker-album">
+<span id="paper-coupon"></span><h3>How many packets to complete the sticker album?<a class="headerlink" href="#how-many-packets-to-complete-the-sticker-album" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Convergence rate for the coupon collector’s problem with Stein’s method</strong></div>
+<div class="line">B. Costacèque, L. Decreusefond. Stochastic Processes and their Applications, 2026.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04865020">Read it on HAL</a></div>
+</div>
+<p>Every child who has collected football stickers knows that the last ones take
+forever to come. How many stickers should we buy to fill the album? This is
+the coupon collector’s problem, a classic of probability which also appears in
+the testing of software or in biology. When the album is large, the answer
+fluctuates according to the Gumbel law, one of the three laws which describe
+records such as the highest flood or the hottest day of the century. This is
+not a surprise, since we wait for the slowest of all the stickers. But how
+accurate is this approximation for a real album, with a few hundred stickers?
+To answer, we had to teach Stein’s method how to deal with records instead of
+sums. This paper is the first step of a program on extreme values.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-maxvec"><span class="std std-ref">Several records at once</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-maxfun"><span class="std std-ref">The hidden dynamics of records</span></a>.</p>
+</section>
+</section>
+<section id="id2">
+<h2>2025<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<section id="how-random-is-a-cloud-of-points">
+<span id="paper-cox"></span><h3>How random is a cloud of points?<a class="headerlink" href="#how-random-is-a-cloud-of-points" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Quantitative Limit Theorems for Cox-Poisson and Cox-Binomial Point Processes</strong></div>
+<div class="line">H. Adrat, L. Decreusefond. Preprint, October 2025.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-05294950">Read it on HAL</a></div>
+</div>
+<p>Raindrops on a pavement fall anywhere, independently of one another. This is
+the Poisson process, the simplest model for points scattered at random, and
+the one for which almost everything can be computed. Cars in a city are
+different: they all sit on streets, hence they come in clusters. Models in
+which the surroundings are random too are known as Cox processes. They are
+more realistic but much harder to handle. It is thus tempting to replace them
+by a Poisson process, and the question is to know how wrong we are. This paper
+gives a guaranteed answer for two large families of such models. The error has
+two parts which are clearly separated. One comes from having the wrong number
+of points at the wrong place, the other one from the clusters.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#poisson"><span class="std std-ref">Functional Poisson approximation</span></a>,
+<a class="reference internal" href="../Networks/networks.html#paper-uplink"><span class="std std-ref">Choosing the right size for a network</span></a>,
+<a class="reference internal" href="../Topology/topo.html#paper-repulsion"><span class="std std-ref">Do antennas repel each other?</span></a>.</p>
+</section>
+<section id="several-records-at-once">
+<span id="paper-maxvec"></span><h3>Several records at once<a class="headerlink" href="#several-records-at-once" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Stein’s method for max-stable random vectors</strong></div>
+<div class="line">B. Costacèque, L. Decreusefond. Preprint, July 2025.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-05143694">Read it on HAL</a></div>
+</div>
+<p>To build a dike, an engineer needs to know the highest flood we may expect in
+a century. To protect a whole valley, this must be known for several towns at
+the same time, and the floods are related since the same storm hits everyone.
+The laws which describe such joint records are called max-stable. They are the
+counterpart of the bell curve when we look at the largest value instead of the
+sum. In this paper, we adapt Stein’s method to these laws, in any dimension.
+As a first application, we measure how much an error on the way the towns are
+related changes the prediction. As a second one, we consider a classical
+recipe which simulates records by looking at random events one after the
+other, from the most severe to the mildest. We tell when it is safe to stop.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-coupon"><span class="std std-ref">How many packets to complete the sticker album?</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-maxfun"><span class="std std-ref">The hidden dynamics of records</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-lepage"><span class="std std-ref">Taming the wildest random numbers</span></a>.</p>
+</section>
+<section id="paths-with-large-jumps">
+<span id="paper-stable-fclt"></span><h3>Paths with large jumps<a class="headerlink" href="#paths-with-large-jumps" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Rate of Convergence in the Functional Central Limit Theorem for Stable Processes</strong></div>
+<div class="line">L. Coutin, L. Decreusefond, L. Huang. Potential Analysis, 63, 2025.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04424279">Read it on HAL</a></div>
+</div>
+<p>An albatross looking for food flies around the same place for hours, and then
+leaves for a trip of hundreds of kilometres. Stock prices and the traffic on
+the Internet do the same: a lot of small moves and, from time to time, a
+gigantic jump. Brownian motion cannot reproduce this behaviour since its paths
+are continuous. The right model is a stable process. It is known that a random
+walk with very uneven steps looks like such a process in the long run. We
+prove here how fast this happens, and we do so for the whole trajectory, not
+only for the position at the end. The method is simple to state. We first
+compare the paths at a finite number of dates, and then we control what may
+happen between two dates. Incidentally, this gives a much simpler proof of our
+former result on Brownian motion.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-stable-clt"><span class="std std-ref">When the bell curve fails</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-lepage"><span class="std std-ref">Taming the wildest random numbers</span></a>,
+<a class="reference internal" href="#lipschitz"><span class="std std-ref">From coin tossing to Brownian motion</span></a>.</p>
+</section>
+</section>
+<section id="id3">
+<h2>2024<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="one-theorem-many-models">
+<span id="diffusive"></span><h3>One theorem, many models<a class="headerlink" href="#one-theorem-many-models" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Diffusive limits of Lipschitz functionals of Poisson measures</strong></div>
+<div class="line">E. Besançon, L. Coutin, L. Decreusefond, P. Moyal. The Annals of Applied Probability, 34, 2024.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-03283778">Read it on HAL</a></div>
+</div>
+<p>Customers in a queue, molecules in a reactor, aftershocks of an earthquake: a
+lot of systems evolve by small random jumps. When there are many customers or
+many molecules, the jumps become invisible and the system can be described by
+a smoother model, which is easier to study. Usually, each system requires its
+own proof. This paper shows that a single one is sufficient. All these systems
+are built from the same raw material, events which occur at purely random
+times, by a machine which transforms them into the evolution we look at. We
+prove that the machine is reliable: a small error at the input yields a small
+error at the output. It thus remains to know the error on the raw material,
+and this had been done before. The result covers Markov chains as well as
+Hawkes processes, in which every event makes the next ones more likely.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#lipschitz"><span class="std std-ref">From coin tossing to Brownian motion</span></a>,
+<a class="reference internal" href="#paper-queue"><span class="std std-ref">How far is a queue from its idealized version?</span></a>,
+<a class="reference internal" href="../Malliavin/mall.html#paper-invert"><span class="std std-ref">Can we undo randomness?</span></a>.</p>
+</section>
+</section>
+<section id="id4">
+<h2>2023<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="crowds-of-unpredictable-size">
+<span id="paper-das"></span><h3>Crowds of unpredictable size<a class="headerlink" href="#crowds-of-unpredictable-size" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Stein’s method for discrete alpha stable point processes</strong></div>
+<div class="line">L. Decreusefond, A. Vasseur. INFORMS Applied Probability Conference, 2023.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-04079257">Read it on HAL</a></div>
+</div>
+<p>People gather. Some groups have two or three members, others fill a stadium.
+When the sizes of the groups vary to this extent, the usual models of points
+scattered at random are far from the truth, for they never produce a stadium.
+Discrete stable point processes have been invented for this situation. They
+are to clouds of points what the stable laws are to numbers. They enjoy a
+remarkable property: superpose several independent copies, erase the right
+proportion of points at random, and you recover a cloud of the same kind. In
+this work, presented as a talk, we use this property to bring these models
+within the reach of Stein’s method. They have been applied since then to the
+deployment of swarms of drones.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="../Networks/networks.html#paper-uav"><span class="std std-ref">Swarms of drones</span></a>,
+<a class="reference internal" href="#paper-stable-clt"><span class="std std-ref">When the bell curve fails</span></a>,
+<a class="reference internal" href="#paper-cox"><span class="std std-ref">How random is a cloud of points?</span></a>.</p>
+</section>
+</section>
+<section id="id5">
+<h2>2020<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="how-far-is-a-queue-from-its-idealized-version">
+<span id="paper-queue"></span><h3>How far is a queue from its idealized version?<a class="headerlink" href="#how-far-is-a-queue-from-its-idealized-version" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Stein’s method for diffusive limits of queueing processes</strong></div>
+<div class="line">E. Besançon, L. Decreusefond, P. Moyal. Queueing Systems, 95, 2020.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-01784139">Read it on HAL</a></div>
+</div>
+<p>Call centres, web servers and hospitals are all made of queues. To choose the
+number of operators or of beds, engineers do not follow every customer. They
+replace the queue by a simpler random curve, which is a good approximation
+when the system is large. But what does large mean? A hundred customers, a
+million? We answer this question for two basic models, the queue with a single
+server and the queue in which everybody is served at once. Most of the former
+results consider the system once it has settled down. In contrast, we compare
+the whole evolution in time, so that the busy hours are covered too. The
+techniques of this paper have then been extended to a much wider class of
+systems.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#diffusive"><span class="std std-ref">One theorem, many models</span></a>,
+<a class="reference internal" href="#lipschitz"><span class="std std-ref">From coin tossing to Brownian motion</span></a>,
+<a class="reference internal" href="../Networks/networks.html#paper-uplink"><span class="std std-ref">Choosing the right size for a network</span></a>.</p>
+</section>
+<section id="from-coin-tossing-to-brownian-motion">
+<span id="lipschitz"></span><h3>From coin tossing to Brownian motion<a class="headerlink" href="#from-coin-tossing-to-brownian-motion" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Donsker’s theorem in Wasserstein-1 distance</strong></div>
+<div class="line">L. Coutin, L. Decreusefond. Electronic Communications in Probability, 25, 2020.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-02098892">Read it on HAL</a></div>
+</div>
+<p>In 1951, Monroe Donsker proved that a random walk, seen from far away, looks
+like Brownian motion. This theorem is used every day, in finance, in physics
+or in statistics, to replace a complicated model by a universal one. It says
+that the two paths are close after a large number of steps, but not how close.
+We had already obtained an answer, for a restricted way of measuring the gap
+between two random paths. In this paper, we reach at last the most natural
+one, known as the Wasserstein distance. Roughly speaking, it is the cost of
+transforming a family of paths into the other one. This short paper is the
+cornerstone of most of our later work on trajectories.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#paper-weak"><span class="std std-ref">Random walks with a memory</span></a>,
+<a class="reference internal" href="#paper-bridge"><span class="std std-ref">A random walk which has to come home</span></a>,
+<a class="reference internal" href="#diffusive"><span class="std std-ref">One theorem, many models</span></a>,
+<a class="reference internal" href="#paper-rough"><span class="std std-ref">Not only where you are but also how you came</span></a>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">For specialists: the precise statement, slides and BibTeX</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">In previous papers (<a class="reference external" href="https://hal.science/hal-01551694">hal-01551694</a> and
+<a class="reference external" href="https://hal.science/hal-00717812">hal-00717812</a>), we analyzed the rate of
+convergence of a random walk</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[X^m(t)=\frac{1}{\sqrt{m}}\left( \sum_{j=1}^{[mt]} X_j+(mt-[mt])X_{[mt+1]}\right)\]</div>
 </div>
-<p>to a Brownian motion in different functional spaces. We here at last prove that</p>
+<p class="sd-card-text">to a Brownian motion in different functional spaces. We here at last prove that</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[\sup_{F\in \text{Lip}_1(W_{\alpha,p})} \left(\mathbf E[F(X^m)]-\mathbf E[F(B)]\right)\le c m^{-1/6+\alpha/3}\log m\]</div>
 </div>
-<p>where</p>
+<p class="sd-card-text">where</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[W_{\alpha,p}=\{f\, :\, [0,1]\to \mathbf R,\ \int_0^1\int_0^1 \frac{|f(t)-f(s)|^p}{|t-s|^{1+\alpha p}}\ ds\ dt&lt;\infty\}\]</div>
 </div>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<ul class="simple">
-<li><p>Article: &lt;<a class="reference external" href="https://hal.archives-ouvertes.fr/hal-02098892">https://hal.archives-ouvertes.fr/hal-02098892</a>&gt;</p></li>
-<li><p><a class="reference download internal" download="" href="../../_downloads/17c00c23fa9c6ab9b98e1e826197018f/lipschitz_slides.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Presentation</span></code></a></p></li>
-</ul>
-</div>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"> <span class="nd">@Article</span><span class="p">{</span><span class="n">Coutin2020</span><span class="p">,</span>
-</span><span data-line="2"><span class="n">author</span>       <span class="o">=</span> <span class="p">{</span><span class="n">Coutin</span><span class="p">,</span> <span class="n">L</span><span class="o">.</span> <span class="ow">and</span> <span class="n">Decreusefond</span><span class="p">,</span> <span class="n">L</span><span class="o">.</span><span class="p">},</span>
-</span><span data-line="3"><span class="n">date</span>         <span class="o">=</span> <span class="p">{</span><span class="mi">2020</span><span class="p">},</span>
-</span><span data-line="4"><span class="n">journaltitle</span> <span class="o">=</span> <span class="p">{</span><span class="n">Electronic</span> <span class="n">Communications</span> <span class="ow">in</span> <span class="n">Probability</span><span class="p">},</span>
-</span><span data-line="5"><span class="n">title</span>        <span class="o">=</span> <span class="p">{</span><span class="n">Donsker</span><span class="s1">'s theorem in </span><span class="si">{W}</span><span class="s1">asserstein-1 distance},</span>
-</span><span data-line="6"><span class="n">doi</span>          <span class="o">=</span> <span class="p">{</span><span class="mf">10.1214</span><span class="o">/</span><span class="mi">20</span><span class="o">-</span><span class="n">ecp308</span><span class="p">},</span>
-</span><span data-line="7"><span class="n">pages</span>        <span class="o">=</span> <span class="p">{</span><span class="n">Paper</span> <span class="n">No</span><span class="o">.</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">13</span><span class="p">},</span>
-</span><span data-line="8"><span class="n">volume</span>       <span class="o">=</span> <span class="p">{</span><span class="mi">25</span><span class="p">},</span>
-</span><span data-line="9"><span class="n">file</span>         <span class="o">=</span> <span class="p">{:</span><span class="n">Coutin</span><span class="o">/</span><span class="n">Coutin2020</span><span class="o">.</span><span class="n">pdf</span><span class="p">:</span><span class="n">PDF</span><span class="p">},</span>
-</span><span data-line="10"><span class="n">mrnumber</span>     <span class="o">=</span> <span class="p">{</span><span class="mi">4089734</span><span class="p">}}</span>
+<p class="sd-card-text"><a class="reference download internal" download="" href="../../_downloads/17c00c23fa9c6ab9b98e1e826197018f/lipschitz_slides.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Slides</span> <span class="pre">of</span> <span class="pre">a</span> <span class="pre">presentation</span></code></a></p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nc">@Article</span><span class="p">{</span><span class="nl">Coutin2020</span><span class="p">,</span>
+</span><span data-line="2"><span class="w">  </span><span class="na">author</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{Coutin, L. and Decreusefond, L.}</span><span class="p">,</span>
+</span><span data-line="3"><span class="w">  </span><span class="na">date</span><span class="w">         </span><span class="p">=</span><span class="w"> </span><span class="s">{2020}</span><span class="p">,</span>
+</span><span data-line="4"><span class="w">  </span><span class="na">journaltitle</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Electronic Communications in Probability}</span><span class="p">,</span>
+</span><span data-line="5"><span class="w">  </span><span class="na">title</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{Donsker's theorem in {W}asserstein-1 distance}</span><span class="p">,</span>
+</span><span data-line="6"><span class="w">  </span><span class="na">doi</span><span class="w">          </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1214/20-ecp308}</span><span class="p">,</span>
+</span><span data-line="7"><span class="w">  </span><span class="na">pages</span><span class="w">        </span><span class="p">=</span><span class="w"> </span><span class="s">{Paper No. 27, 13}</span><span class="p">,</span>
+</span><span data-line="8"><span class="w">  </span><span class="na">volume</span><span class="w">       </span><span class="p">=</span><span class="w"> </span><span class="s">{25}</span><span class="p">,</span>
+</span><span data-line="9"><span class="w">  </span><span class="na">mrnumber</span><span class="w">     </span><span class="p">=</span><span class="w"> </span><span class="s">{4089734}</span><span class="p">}</span>
 </span></pre></div>
 </div>
-<hr class="docutils" />
-</section>
-<section id="functional-poisson-approximation">
-<span id="poisson"></span><h2>Functional Poisson approximation<a class="headerlink" href="#functional-poisson-approximation" title="Link to this heading">#</a></h2>
-<p><strong>Abstract:</strong> A Poisson or a binomial process on an abstract state space and a symmetric function f acting on k-tuples of its points are considered. They induce a point process on the target space of f. The main result is a functional limit theorem which provides an upper bound for an optimal transportation distance between the image process and a Poisson process on the target space. The technical background are a version of Stein’s method for Poisson process approximation, a Glauber dynamics representation for the Poisson process and the Malliavin formalism. As applications of the main result, error bounds for approximations of U-statistics by Poisson, compound Poisson and stable random variables are derived and examples from stochastic geometry are investigated.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>&lt;<a class="reference external" href="https://hal.archives-ouvertes.fr/hal-01010967">https://hal.archives-ouvertes.fr/hal-01010967</a>&gt;</p>
 </div>
-<pre class="literal-block"> &#64;article{decreusefond:hal-01010967,
-TITLE = {{Functional Poisson approximation in Kantorovich-Rubinstein distance with applications to U-statistics and stochastic geometry}},
-AUTHOR = {Decreusefond, Laurent and Schulte, Matthias and Th{&quot;a}le, Christoph},
-URL = {https://hal.archives-ouvertes.fr/hal-01010967},
-JOURNAL = {{Annals of Probability}},
-VOLUME = {44},
-NUMBER = {3},
-PAGES = {2147-2197},
-YEAR = {2016},
-KEYWORDS = {Poisson process ; Stein method ; stochastic geometry ; Malliavin calculus},
-PDF = {https://hal.archives-ouvertes.fr/hal-01010967/file/PPPConv13.pdf},
-HAL_ID = {hal-01010967},
-}</pre>
+</details></section>
+<section id="not-only-where-you-are-but-also-how-you-came">
+<span id="paper-rough"></span><h3>Not only where you are but also how you came<a class="headerlink" href="#not-only-where-you-are-but-also-how-you-came" title="Link to this heading">#</a></h3>
+<div class="paper-ref line-block">
+<div class="line"><strong>Stein’s method for rough paths</strong></div>
+<div class="line">L. Coutin, L. Decreusefond. Potential Analysis, 2020.</div>
+<div class="line"><a class="reference external" href="https://hal.science/hal-01551694">Read it on HAL</a></div>
+</div>
+<p>A boat on a sea full of currents, pushed by a wind which changes all the time,
+does not end at the same place if the gusts arrive in a different order. To
+predict its position, it is not sufficient to record the wind. We must also
+record the areas enclosed by its curve. This is the starting point of the
+theory of rough paths, which has changed the way we think of systems driven by
+noise. Imagine now that the wind is a random walk, and that we keep track of
+these areas as well. Does it still look like Brownian motion with its own
+areas? It does, and we estimate how fast the two become similar. Hence, we may
+control the error when a computer replaces a continuous noise by a sequence of
+random steps.</p>
+<p class="paper-related">Related work:
+<a class="reference internal" href="#lipschitz"><span class="std std-ref">From coin tossing to Brownian motion</span></a>,
+<a class="reference internal" href="#diffusive"><span class="std std-ref">One theorem, many models</span></a>.</p>
+</section>
+</section>
+<section id="before-2020">
+<h2>Before 2020<a class="headerlink" href="#before-2020" title="Link to this heading">#</a></h2>
+<section id="functional-poisson-approximation">
+<span id="poisson"></span><h3>Functional Poisson approximation<a class="headerlink" href="#functional-poisson-approximation" title="Link to this heading">#</a></h3>
+<p><strong>Abstract:</strong> A Poisson or a binomial process on an abstract state space and a symmetric function f acting on k-tuples of its points are considered. They induce a point process on the target space of f. The main result is a functional limit theorem which provides an upper bound for an optimal transportation distance between the image process and a Poisson process on the target space. The technical background are a version of Stein’s method for Poisson process approximation, a Glauber dynamics representation for the Poisson process and the Malliavin formalism. As applications of the main result, error bounds for approximations of U-statistics by Poisson, compound Poisson and stable random variables are derived and examples from stochastic geometry are investigated.</p>
+<p><a class="reference external" href="https://hal.science/hal-01010967">Read it on HAL</a></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">BibTeX</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="nc">@article</span><span class="p">{</span><span class="nl">decreusefond:hal-01010967</span><span class="p">,</span>
+</span><span data-line="2"><span class="na">TITLE</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{{Functional Poisson approximation in Kantorovich-Rubinstein distance with applications to U-statistics and stochastic geometry}}</span><span class="p">,</span>
+</span><span data-line="3"><span class="na">AUTHOR</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Decreusefond, Laurent and Schulte, Matthias and Th{\"a}le, Christoph}</span><span class="p">,</span>
+</span><span data-line="4"><span class="na">URL</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://hal.archives-ouvertes.fr/hal-01010967}</span><span class="p">,</span>
+</span><span data-line="5"><span class="na">JOURNAL</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{{Annals of Probability}}</span><span class="p">,</span>
+</span><span data-line="6"><span class="na">VOLUME</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{44}</span><span class="p">,</span>
+</span><span data-line="7"><span class="na">NUMBER</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{3}</span><span class="p">,</span>
+</span><span data-line="8"><span class="na">PAGES</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2147-2197}</span><span class="p">,</span>
+</span><span data-line="9"><span class="na">YEAR</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2016}</span><span class="p">,</span>
+</span><span data-line="10"><span class="na">KEYWORDS</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Poisson process ; Stein method ; stochastic geometry ; Malliavin calculus}</span><span class="p">,</span>
+</span><span data-line="11"><span class="na">PDF</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{https://hal.archives-ouvertes.fr/hal-01010967/file/PPPConv13.pdf}</span><span class="p">,</span>
+</span><span data-line="12"><span class="na">HAL_ID</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{hal-01010967}</span><span class="p">,</span>
+</span><span data-line="13"><span class="p">}</span>
+</span></pre></div>
+</div>
+</div>
+</details></section>
 </section>
 </section>
 
@@ -228,16 +536,16 @@ HAL_ID = {hal-01010967},
   </svg>
   <span>Back to top</span>
 </button><div class="navigation flex print:hidden"><div class="navigation-prev">
-    <a href="../Malliavin/mall.html">
+    <a href="../research.html">
       <i class="i-lucide chevron-left"></i>
       <div class="page-info">
-        <span>Previous</span><div class="title">Malliavin calculus</div></div>
+        <span>Previous</span><div class="title">Research</div></div>
     </a>
   </div><div class="navigation-next">
-    <a href="../Topology/topo.html">
+    <a href="../Malliavin/mall.html">
       <div class="page-info">
         <span>Next</span>
-        <div class="title">Point processes and topological algebra</div>
+        <div class="title">Malliavin calculus: differentiating randomness</div>
       </div>
       <i class="i-lucide chevron-right"></i>
     </a>
