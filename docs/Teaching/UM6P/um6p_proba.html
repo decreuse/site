@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Intégration et probabilités - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Intégration et probabilités"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../../Research/research.html">Research</a></li><li class="link"><a href="../teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Research/research.html">Research projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Malliavin/mall.html">Malliavin calculus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Topology/topo.html">Point processes and topological algebra</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#notes-de-cours">Notes de cours</a></li>
+<li><a class="reference internal" href="#plan-du-cours">Plan du cours</a><ul>
+<li><a class="reference internal" href="#programme-d-ecrit">Programme d&#8217;&#233;crit</a><ul>
+<li><a class="reference internal" href="#analyse">analyse</a></li>
+<li><a class="reference internal" href="#probabilites">Probabilit&#233;s</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#programme-de-l-oral">Programme de l&#8217;oral</a></li>
+<li><a class="reference internal" href="#modelisation">Mod&#233;lisation</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#preparation-a-l-oral-et-a-l-epreuve-interne">Pr&#233;paration &#224; l&#8217;oral et &#224; l&#8217;&#233;preuve interne</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Intégration et probabilités</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="integration-et-probabilites">
+<h1>Intégration et probabilités<a class="headerlink" href="#integration-et-probabilites" title="Link to this heading">#</a></h1>
+<ul>
+<li><p>Des références utiles</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Jacod-Protter, l’essentiel en théorie des probabilités</p></li>
+<li><p>J.Y. Ouvrard, Probabilités I et II (vient d’être réédité chez Cassini)</p></li>
+<li><p>Rudin, analyse réelle et complexe pour la partie analyse.</p></li>
+<li><p><a class="reference download external" download="" href="https://nextcloud.r2.enst.fr/nextcloud/index.php/s/AS4zZDDeAgJz5YM"><code class="xref download docutils literal notranslate"><span class="pre">D.</span> <span class="pre">Chafaï,</span> <span class="pre">F.</span> <span class="pre">Malrieu,</span> <span class="pre">Recueil</span> <span class="pre">de</span> <span class="pre">modèles</span> <span class="pre">aléatoires</span></code></a> pour la modélisation</p></li>
+<li><p><a class="reference download external" download="" href="https://partage.imt.fr/index.php/s/xHcajpzZAeTp9iy"><code class="xref download docutils literal notranslate"><span class="pre">L.</span> <span class="pre">Decreusefond,</span> <span class="pre">P.</span> <span class="pre">Moyal,</span> <span class="pre">stochastic</span> <span class="pre">modeling</span></code></a> pour les chaînes de Markov et les processus de Poisson</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+<section id="notes-de-cours">
+<h2>Notes de cours<a class="headerlink" href="#notes-de-cours" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><ul class="simple">
+<li><p>le poly lui-même est le fichier <a class="reference external" href="https://nextcloud.r2.enst.fr/nextcloud/index.php/s/gGQ3ajsa4sPSAn8">https://nextcloud.r2.enst.fr/nextcloud/index.php/s/gGQ3ajsa4sPSAn8</a></p></li>
+<li><p>une <a class="reference internal" href="simulation.html"><span class="doc">introduction à la simulation</span></a> basée sur les
+textes 3 et 4 du <a class="reference download internal" download="" href="../../_downloads/ccaa66bdf97a7d1d5c8247d18db2d5f3/rapport_maroc_2021.pdf"><code class="xref download docutils literal notranslate"><span class="pre">rapport</span> <span class="pre">de</span> <span class="pre">l'agrégation</span> <span class="pre">marocaine</span></code></a> .</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="plan-du-cours">
+<h2>Plan du cours<a class="headerlink" href="#plan-du-cours" title="Link to this heading">#</a></h2>
+<section id="programme-d-ecrit">
+<h3>Programme d’écrit<a class="headerlink" href="#programme-d-ecrit" title="Link to this heading">#</a></h3>
+<section id="analyse">
+<h4>analyse<a class="headerlink" href="#analyse" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Dénombrabilité</p></li>
+<li><p>Tribus</p></li>
+<li><p>Caractérisation des mesures sur un espace dénombrable et sur un espace non dénombrable</p></li>
+<li><p>Limites monotones</p></li>
+<li><p>Exemples de mesures : Dirac, Lebesgue, Cantor</p></li>
+<li><p>Fonctions étagées, fonctions mesurables</p></li>
+<li><p>Construction et propriétés de l’intégrale de Lebesgue</p></li>
+<li><p>Convergence monotone, dominée, Fatou, continuité et dérivation sous le signe somme</p></li>
+<li><p>Espaces <span class="math notranslate nohighlight">\(L^p\)</span>, inégalités Hölder, Jensen, Minkowski,…</p></li>
+<li><p>Théorème de changement de variables et Fubini</p></li>
+</ul>
+</section>
+<section id="probabilites">
+<h4>Probabilités<a class="headerlink" href="#probabilites" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Variables et vecteurs aléatoires</p></li>
+<li><p>Fonctions génératrices, fonctions caractéristiques</p></li>
+<li><p>Convergences de variables aléatoires</p></li>
+</ul>
+</section>
+</section>
+<section id="programme-de-l-oral">
+<h3>Programme de l’oral<a class="headerlink" href="#programme-de-l-oral" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Processus de Poisson</p></li>
+<li><p>Processus de branchement</p></li>
+<li><p>Vecteurs gaussiens</p></li>
+<li><p>Espérance conditionnelle</p></li>
+<li><p>Chaînes de Markov</p></li>
+<li><p>Simulation</p></li>
+<li><p>Martingales</p></li>
+</ul>
+</section>
+<section id="modelisation">
+<h3>Modélisation<a class="headerlink" href="#modelisation" title="Link to this heading">#</a></h3>
+<p>Les sujets de l’agrégation marocaine sont disponibles  <a class="reference external" href="https://agreg-maths.ma/lecons/textes-modelisation/">sur le site dédié</a>.</p>
+</section>
+</section>
+<section id="preparation-a-l-oral-et-a-l-epreuve-interne">
+<h2>Préparation à l’oral et à l’épreuve interne<a class="headerlink" href="#preparation-a-l-oral-et-a-l-epreuve-interne" title="Link to this heading">#</a></h2>
+<p>Il est bien de s’intéresser aux leçons d’oral et à l’épreuve en tâche de fond même pendant la préparation des écrits.</p>
+<p>Pour l’épreuve interne, vous devez produire un rapport en LaTeX qui précise</p>
+<ul class="simple">
+<li><p>le niveau auquel vous comptez faire ce cours</p></li>
+<li><p>les pré-requis attendus</p></li>
+<li><p>les compétences que vous voulez leur faire acquérir</p></li>
+<li><p>les moyens de les évaluer</p></li>
+<li><p>un cours sur le thème choisi</p></li>
+<li><p>une ou plusieurs applications numériques</p></li>
+</ul>
+<p>Cela doit être un cours de probabilités et de modélisation aléatoire. Il vous
+est fortement conseillé de partir de l’un des textes de l’épreuve de
+modélisation et de bâtir un projet autour. Je suis à votre disposition en permanence pour vous en parler.</p>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "processEscapes": true, "macros": {"R": "\\mathbb{R}", "N": "\\mathbb{N}", "E": "\\mathbf{E}", "P": "\\mathbf{P}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/vendor/mathjax/tex-mml-chtml.js?v=cadf963e"></script></body>
+</html>

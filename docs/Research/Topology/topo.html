@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Point processes and topological algebra - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Enseignement" href="../../Teaching/teaching.html" /><link rel="prev" title="Stein’s method in functional settings" href="../Stein/stein.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Point processes and topological algebra"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../research.html">Research</a></li><li class="link"><a href="../../Teaching/teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research projects</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Point processes and topological algebra</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Teaching/teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/UM6P/emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/UM6P/calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#my-list-of-publications-about-topological-algebra">My list of publications about topological algebra</a><ul>
+<li><a class="reference internal" href="#the-latest-publications">The latest publications</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#optimal-transport-between-determinantal-point-processes-and-application-to-fast-simulation">Optimal transport between determinantal point processes and application to fast simulation</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../research.html"><span itemprop="name">Research projects</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Point processes and topological algebra</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="module-Homology">
+<span id="point-processes-and-topological-algebra"></span><h1>Point processes and topological algebra<a class="headerlink" href="#module-Homology" title="Link to this heading">#</a></h1>
+<section id="my-list-of-publications-about-topological-algebra">
+<h2>My <a class="reference external" href="https://hal.archives-ouvertes.fr/search/index/?q=decreusefond&amp;submit=&amp;keyword_t=Homology&amp;sort=producedDate_tdate+desc">list of publications</a> about topological algebra<a class="headerlink" href="#my-list-of-publications-about-topological-algebra" title="Link to this heading">#</a></h2>
+<section id="the-latest-publications">
+<h3>The latest publications<a class="headerlink" href="#the-latest-publications" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Read more about <a class="reference internal" href="#simulationginibre"><span class="std std-ref">Optimal transport between determinantal point processes and application to fast simulation</span></a>.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+</section>
+<section id="optimal-transport-between-determinantal-point-processes-and-application-to-fast-simulation">
+<span id="simulationginibre"></span><h2>Optimal transport between determinantal point processes and application to fast simulation<a class="headerlink" href="#optimal-transport-between-determinantal-point-processes-and-application-to-fast-simulation" title="Link to this heading">#</a></h2>
+<p>The simulation of determinantal point processes by the classical algorithm introduced by <a class="reference external" href="https://projecteuclid.org/journals/probability-surveys/volume-3/issue-none/Determinantal-Processes-and-Independence/10.1214/154957806000000078.full">Hough et al.</a>  suffer from two flaws : a large number of rejections and a huge number of computations to obtain the densities. For radially symmetric determinantal point processes, like the <span class="math notranslate nohighlight">\(\beta\)</span>-Ginibre or Bergman processes, we show how to overcome these two difficulties and obtain  a fast approximate simulation.
+The errors are evaluated in Wasserstein distances and shown to be asymptotically evanescent. The code is freely available at <a class="reference external" href="https://gitlab.inria.fr/gmoro/point_process">https://gitlab.inria.fr/gmoro/point_process</a></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://hal.archives-ouvertes.fr/hal-02984323">Version HAL</a></p></li>
+</ul>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"> <span class="nd">@article</span><span class="p">{</span><span class="n">decreusefond_moroz_2021</span><span class="p">,</span>
+</span><span data-line="2"><span class="n">author</span> <span class="o">=</span> <span class="p">{</span><span class="n">Laurent</span> <span class="n">Decreusefond</span> <span class="ow">and</span> <span class="n">Guillaume</span> <span class="n">Moroz</span><span class="p">},</span>
+</span><span data-line="3"><span class="n">title</span> <span class="o">=</span> <span class="p">{</span><span class="n">Optimal</span> <span class="n">transport</span> <span class="n">between</span> <span class="n">determinantal</span> <span class="n">point</span> <span class="n">processes</span> <span class="ow">and</span> <span class="n">application</span> <span class="n">to</span> <span class="n">fast</span> <span class="n">simulation</span><span class="p">},</span>
+</span><span data-line="4"><span class="n">journal</span> <span class="o">=</span> <span class="p">{</span><span class="n">Modern</span> <span class="n">Stochastics</span><span class="p">:</span> <span class="n">Theory</span> <span class="ow">and</span> <span class="n">Applications</span><span class="p">},</span>
+</span><span data-line="5"><span class="n">volume</span> <span class="o">=</span> <span class="p">{</span><span class="mi">8</span><span class="p">},</span>
+</span><span data-line="6"><span class="n">number</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2</span><span class="p">},</span>
+</span><span data-line="7"><span class="n">year</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2021</span><span class="p">},</span>
+</span><span data-line="8"><span class="n">pages</span> <span class="o">=</span> <span class="p">{</span><span class="mi">209</span><span class="o">--</span><span class="mi">237</span><span class="p">},</span>
+</span><span data-line="9"><span class="n">doi</span> <span class="o">=</span> <span class="p">{</span><span class="mf">10.15559</span><span class="o">/</span><span class="mi">21</span><span class="o">-</span><span class="n">VMSTA180</span><span class="p">},</span>
+</span><span data-line="10"><span class="n">issn</span> <span class="o">=</span> <span class="p">{</span><span class="mi">2351</span><span class="o">-</span><span class="mi">6046</span><span class="p">}}</span>
+</span></pre></div>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../Stein/stein.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Stein’s method in functional settings</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../../Teaching/teaching.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Enseignement</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "processEscapes": true, "macros": {"R": "\\mathbb{R}", "N": "\\mathbb{N}", "E": "\\mathbf{E}", "P": "\\mathbf{P}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/vendor/mathjax/tex-mml-chtml.js?v=cadf963e"></script></body>
+</html>

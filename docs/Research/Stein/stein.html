@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Stein’s method in functional settings - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><link rel="next" title="Point processes and topological algebra" href="../Topology/topo.html" /><link rel="prev" title="Malliavin calculus" href="../Malliavin/mall.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Stein’s method in functional settings"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../research.html">Research</a></li><li class="link"><a href="../../Teaching/teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../research.html">Research projects</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../Malliavin/mall.html">Malliavin calculus</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Stein&#8217;s method in functional settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../Topology/topo.html">Point processes and topological algebra</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Teaching/teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/UM6P/emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Teaching/UM6P/calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#my-list-of-publications-about-stein-s-method">My list of publications about Stein&#8217;s method</a><ul>
+<li><a class="reference internal" href="#the-latest-publications">The latest publications</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#diffusive-limits-of-lipschitz-functionals-of-poisson-measures">Diffusive limits of Lipschitz functionals of Poisson measures</a></li>
+<li><a class="reference internal" href="#donsker-theorem-in-wasserstein-1-distance">Donsker theorem in Wasserstein-1 distance</a></li>
+<li><a class="reference internal" href="#functional-poisson-approximation">Functional Poisson approximation</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../research.html"><span itemprop="name">Research projects</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="2" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Stein’s method in functional settings</strong>
+        <meta itemprop="position" content="3" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="stein-s-method-in-functional-settings">
+<span id="module-Stein"></span><h1>Stein’s method in functional settings<a class="headerlink" href="#stein-s-method-in-functional-settings" title="Link to this heading">#</a></h1>
+<section id="my-list-of-publications-about-stein-s-method">
+<h2>My <a class="reference external" href="https://hal.archives-ouvertes.fr/search/index/?q=decreusefond&amp;keyword_t=Stein&amp;sort=producedDate_tdate+desc&amp;lang=en">list of publications</a> about Stein’s method<a class="headerlink" href="#my-list-of-publications-about-stein-s-method" title="Link to this heading">#</a></h2>
+<p>The Wasserstein-1 distance between too probability measures on a space <span class="math notranslate nohighlight">\(E\)</span> is defined as</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sup_{F\in \text{Lip}_1(E)} \left(\int_E F \ d\mu-\int_E F\ d\, \nu\right)\]</div>
+</div>
+<p>It was realized relatively recently that Malliavin can be greatly helpful to make the necessary computations. For details on the so-called Stein-Dirichlet-Malliavin method, please read <a class="reference download external" download="" href="https://hal.archives-ouvertes.fr/hal-01148692v1"><code class="xref download docutils literal notranslate"><span class="pre">this</span> <span class="pre">paper</span></code></a></p>
+<section id="the-latest-publications">
+<h3>The latest publications<a class="headerlink" href="#the-latest-publications" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Read more about <a class="reference internal" href="#diffusive"><span class="std std-ref">Diffusive limits of Lipschitz functionals of Poisson measures</span></a>.</p></li>
+<li><p>Read more about <a class="reference internal" href="#lipschitz"><span class="std std-ref">Donsker’s theorem in Wassersten-1 distance</span></a>.</p></li>
+<li><p>Read more about <a class="reference internal" href="#poisson"><span class="std std-ref">Functional Poisson approximation</span></a>.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+</section>
+<section id="diffusive-limits-of-lipschitz-functionals-of-poisson-measures">
+<span id="diffusive"></span><h2>Diffusive limits of Lipschitz functionals of Poisson measures<a class="headerlink" href="#diffusive-limits-of-lipschitz-functionals-of-poisson-measures" title="Link to this heading">#</a></h2>
+<p>The Wasserstein-1 distance is by definition, stable with respect to Lipschitz transformations. We show that diffusion approximations can be obtained as such transformations of the Donsker’s theorem for renormalized Poisson process. This yields convergence rate to limiting processes which are not Gaussian.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>ArXiv : 2107.05339</p></li>
+</ul>
+</div>
+<hr class="docutils" />
+</section>
+<section id="donsker-theorem-in-wasserstein-1-distance">
+<span id="lipschitz"></span><h2>Donsker theorem in Wasserstein-1 distance<a class="headerlink" href="#donsker-theorem-in-wasserstein-1-distance" title="Link to this heading">#</a></h2>
+<p><strong>Abstract:</strong>
+In previous papers <a class="reference download external" download="" href="https://hal.archives-ouvertes.fr/hal-01551694v3"><code class="xref download docutils literal notranslate"><span class="pre">hal-01551694</span></code></a> and <a class="reference download external" download="" href="https://hal.archives-ouvertes.fr/hal-00717812"><code class="xref download docutils literal notranslate"><span class="pre">hal-00717812</span></code></a>, we analyzed the rate of convergence of a random walk</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[X^m(t)=\frac{1}{\sqrt{m}}\left( \sum_{j=1}^{[mt]} X_j+(mt-[mt])X_{[mt+1]}\right)\]</div>
+</div>
+<p>to a Brownian motion in different functional spaces. We here at last prove that</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sup_{F\in \text{Lip}_1(W_{\alpha,p})} \left(\mathbf E[F(X^m)]-\mathbf E[F(B)]\right)\le c m^{-1/6+\alpha/3}\log m\]</div>
+</div>
+<p>where</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[W_{\alpha,p}=\{f\, :\, [0,1]\to \mathbf R,\ \int_0^1\int_0^1 \frac{|f(t)-f(s)|^p}{|t-s|^{1+\alpha p}}\ ds\ dt&lt;\infty\}\]</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>Article: &lt;<a class="reference external" href="https://hal.archives-ouvertes.fr/hal-02098892">https://hal.archives-ouvertes.fr/hal-02098892</a>&gt;</p></li>
+<li><p><a class="reference download internal" download="" href="../../_downloads/17c00c23fa9c6ab9b98e1e826197018f/lipschitz_slides.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Presentation</span></code></a></p></li>
+</ul>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"> <span class="nd">@Article</span><span class="p">{</span><span class="n">Coutin2020</span><span class="p">,</span>
+</span><span data-line="2"><span class="n">author</span>       <span class="o">=</span> <span class="p">{</span><span class="n">Coutin</span><span class="p">,</span> <span class="n">L</span><span class="o">.</span> <span class="ow">and</span> <span class="n">Decreusefond</span><span class="p">,</span> <span class="n">L</span><span class="o">.</span><span class="p">},</span>
+</span><span data-line="3"><span class="n">date</span>         <span class="o">=</span> <span class="p">{</span><span class="mi">2020</span><span class="p">},</span>
+</span><span data-line="4"><span class="n">journaltitle</span> <span class="o">=</span> <span class="p">{</span><span class="n">Electronic</span> <span class="n">Communications</span> <span class="ow">in</span> <span class="n">Probability</span><span class="p">},</span>
+</span><span data-line="5"><span class="n">title</span>        <span class="o">=</span> <span class="p">{</span><span class="n">Donsker</span><span class="s1">'s theorem in </span><span class="si">{W}</span><span class="s1">asserstein-1 distance},</span>
+</span><span data-line="6"><span class="n">doi</span>          <span class="o">=</span> <span class="p">{</span><span class="mf">10.1214</span><span class="o">/</span><span class="mi">20</span><span class="o">-</span><span class="n">ecp308</span><span class="p">},</span>
+</span><span data-line="7"><span class="n">pages</span>        <span class="o">=</span> <span class="p">{</span><span class="n">Paper</span> <span class="n">No</span><span class="o">.</span> <span class="mi">27</span><span class="p">,</span> <span class="mi">13</span><span class="p">},</span>
+</span><span data-line="8"><span class="n">volume</span>       <span class="o">=</span> <span class="p">{</span><span class="mi">25</span><span class="p">},</span>
+</span><span data-line="9"><span class="n">file</span>         <span class="o">=</span> <span class="p">{:</span><span class="n">Coutin</span><span class="o">/</span><span class="n">Coutin2020</span><span class="o">.</span><span class="n">pdf</span><span class="p">:</span><span class="n">PDF</span><span class="p">},</span>
+</span><span data-line="10"><span class="n">mrnumber</span>     <span class="o">=</span> <span class="p">{</span><span class="mi">4089734</span><span class="p">}}</span>
+</span></pre></div>
+</div>
+<hr class="docutils" />
+</section>
+<section id="functional-poisson-approximation">
+<span id="poisson"></span><h2>Functional Poisson approximation<a class="headerlink" href="#functional-poisson-approximation" title="Link to this heading">#</a></h2>
+<p><strong>Abstract:</strong> A Poisson or a binomial process on an abstract state space and a symmetric function f acting on k-tuples of its points are considered. They induce a point process on the target space of f. The main result is a functional limit theorem which provides an upper bound for an optimal transportation distance between the image process and a Poisson process on the target space. The technical background are a version of Stein’s method for Poisson process approximation, a Glauber dynamics representation for the Poisson process and the Malliavin formalism. As applications of the main result, error bounds for approximations of U-statistics by Poisson, compound Poisson and stable random variables are derived and examples from stochastic geometry are investigated.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>&lt;<a class="reference external" href="https://hal.archives-ouvertes.fr/hal-01010967">https://hal.archives-ouvertes.fr/hal-01010967</a>&gt;</p>
+</div>
+<pre class="literal-block"> &#64;article{decreusefond:hal-01010967,
+TITLE = {{Functional Poisson approximation in Kantorovich-Rubinstein distance with applications to U-statistics and stochastic geometry}},
+AUTHOR = {Decreusefond, Laurent and Schulte, Matthias and Th{&quot;a}le, Christoph},
+URL = {https://hal.archives-ouvertes.fr/hal-01010967},
+JOURNAL = {{Annals of Probability}},
+VOLUME = {44},
+NUMBER = {3},
+PAGES = {2147-2197},
+YEAR = {2016},
+KEYWORDS = {Poisson process ; Stein method ; stochastic geometry ; Malliavin calculus},
+PDF = {https://hal.archives-ouvertes.fr/hal-01010967/file/PPPConv13.pdf},
+HAL_ID = {hal-01010967},
+}</pre>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"><div class="navigation-prev">
+    <a href="../Malliavin/mall.html">
+      <i class="i-lucide chevron-left"></i>
+      <div class="page-info">
+        <span>Previous</span><div class="title">Malliavin calculus</div></div>
+    </a>
+  </div><div class="navigation-next">
+    <a href="../Topology/topo.html">
+      <div class="page-info">
+        <span>Next</span>
+        <div class="title">Point processes and topological algebra</div>
+      </div>
+      <i class="i-lucide chevron-right"></i>
+    </a>
+  </div></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "processEscapes": true, "macros": {"R": "\\mathbb{R}", "N": "\\mathbb{N}", "E": "\\mathbf{E}", "P": "\\mathbf{P}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/vendor/mathjax/tex-mml-chtml.js?v=cadf963e"></script></body>
+</html>

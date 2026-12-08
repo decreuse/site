@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>PAGERANK - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="PAGERANK"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../../Research/research.html">Research</a></li><li class="link"><a href="../teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Research/research.html">Research projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Malliavin/mall.html">Malliavin calculus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Topology/topo.html">Point processes and topological algebra</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#description">Description</a></li>
+<li><a class="reference internal" href="#votre-travail">Votre travail</a><ul>
+<li><a class="reference internal" href="#pour-commencer">Pour commencer</a><ul>
+<li><a class="reference internal" href="#choisissez-votre-graine">Choisissez votre gra&#238;ne</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#generation-du-graphe">G&#233;n&#233;ration du graphe</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#visualisation">Visualisation</a></li>
+<li><a class="reference internal" href="#calculs">Calculs</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">PAGERANK</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="pagerank">
+<h1>PAGERANK<a class="headerlink" href="#pagerank" title="Link to this heading">#</a></h1>
+<section id="description">
+<h2>Description<a class="headerlink" href="#description" title="Link to this heading">#</a></h2>
+<p>L’algorithme PageRank de Google qui lui permet de classer les pages Web
+par ordre de pertinence est basé sur les chaînes de Markov. Il part du
+principe que si un utilisateur se promène de liens en liens sur des
+pages comportant le mot-clé recherché, la page par laquelle il passe le
+plus souvent est sans doute la plus pertinente. Formellement, si
+<span class="math notranslate nohighlight">\(N\)</span> pages numérotées de <span class="math notranslate nohighlight">\(1\)</span> à <span class="math notranslate nohighlight">\(N\)</span> réfèrent toutes à un
+mot-clé donné, on définit</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{align*}
+N_{ij}&amp;=
+\begin{cases}
+  1 &amp; \text{ s'il y a un lien de $i$ vers $j$},\\
+  0 &amp; \text{ sinon.}
+\end{cases}\\
+N_i&amp;=\sum_{j\neq i} N_{ij}
+\end{align*}\end{split}\]</div>
+</div>
+<p>On construit une chaîne de Markov, construit sur
+<span class="math notranslate nohighlight">\(\{1,\cdots, N\}\)</span>, de matrice de transition</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[p_{ij}=\frac{N_{ij}}{N_i}\cdotp\]</div>
+</div>
+<p>Cela revient à imaginer une marche aléatoire sur les
+pages concernées où l’on choisit au hasard une page parmi celles qui
+sont possibles sur la page courante. Comme il peut arriver que des pages
+soient isolées, c’est-à-dire sans liens avec les autres où que des
+sous-ensembles de pages soient sans contact, autrement dit que la
+matrice ne soit pas irréductible; on ne travaille pas directement avec
+la marche aléatoire sur le graphe mais sur une marche un peu “modifiée”
+. Soit <span class="math notranslate nohighlight">\(\Delta\)</span> la matrice qui comporte des <span class="math notranslate nohighlight">\(0\)</span> sur la
+diagonale et des <span class="math notranslate nohighlight">\(1/(N-1)\)</span> partout ailleurs. La matrice de
+transition considérée par PageRank est la matrice</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\alpha P + (1-\alpha) \Delta,\]</div>
+</div>
+<p>où <span class="math notranslate nohighlight">\(\alpha\)</span> a été fixée empiriquement à
+<span class="math notranslate nohighlight">\(0{,}85\)</span>.</p>
+</section>
+<section id="votre-travail">
+<h2>Votre travail<a class="headerlink" href="#votre-travail" title="Link to this heading">#</a></h2>
+<p>La maison vous offre le code de génération du graphe à étudier. Vous
+devez impérativement utiliser cette fonction avec un nombre de noeuds
+égal à 15 et 150 et une graîne de génération aléatoire égale à <strong>ce que vous voulez</strong>.</p>
+<p>Pour chacun de ces deux graphes censé représenter les connexions entre
+les pages associées à un mot-clé, vous devez</p>
+<ul class="simple">
+<li><p>Calculer algébriquement la probabilité stationnaire de la marche
+aléatoire. Soit <span class="math notranslate nohighlight">\(\pi_m\)</span> le vecteur correspondant.</p></li>
+<li><p>Classer les sommets selon leur probabilité stationnaire : le premier
+sommet est celui qui correspond à la composante de la probabilité
+stationnaire la plus grande, le deuxième est associé à la deuxième
+plus grande composante, etc. Soit <span class="math notranslate nohighlight">\(\pi_m^\prec\)</span> ce vecteur.</p></li>
+<li><p>Simuler des marches aléatoires sur votre graphe de <span class="math notranslate nohighlight">\(10^n\)</span> pour
+<span class="math notranslate nohighlight">\(n=3,4,5,6\)</span>, pas et calculer la fréquence des passages dans
+chaque sommet tout le long de votre marche. Soit <span class="math notranslate nohighlight">\(\pi_s^n\)</span> le
+vecteur correspondant.</p></li>
+<li><p>Calculer la norme euclidienne de <span class="math notranslate nohighlight">\(\pi_s^n-\pi_m\)</span> pour
+<span class="math notranslate nohighlight">\(n=3,4,5,6\)</span>.</p></li>
+<li><p>Pour chaque valeur de <span class="math notranslate nohighlight">\(n\)</span>, classer les sommets par ordre de
+fréquence décroissant. Soit <span class="math notranslate nohighlight">\(\pi_s^{n,\prec}\)</span> ce vecteur.</p></li>
+<li><p>Pour vérifier que cet ordre correspond bien au précédent malgré
+l’imprécision due à la simulation, on calcule le nombre de
+composantes où l’écart relatif entre <span class="math notranslate nohighlight">\(\pi_m^\prec\)</span> et
+<span class="math notranslate nohighlight">\(\pi_s^{n,\prec}\)</span> est supérieur à 1%.</p></li>
+<li><p>Pour comparer les durées entre les simulation et la résolution
+algébrique, on prendra comme unité de temps la durée de la résolution
+du système.</p></li>
+<li><p>Au final, quels sont les avantages et inconvénients de chacune des
+deux méthodes en termes de précision, de rapidité, de robustesse si
+le nombre de noeuds augmente ou de tout autre critère qui vous
+viendrait à l’esprit ?</p></li>
+</ul>
+<section id="pour-commencer">
+<h3>Pour commencer<a class="headerlink" href="#pour-commencer" title="Link to this heading">#</a></h3>
+<p>La page qui s’affiche actuellement est un <em>notebook</em> constitué de
+“cellules” de deux types : des cellules de <em>texte</em> (comme celle-ci, en
+langage Markdown, utilisé par exemple par Wikipedia) et des cellules de
+<em>code</em> (en langage python). Ce notebook peut être exportée sous forme de
+page Web, lisible par n’importe quel navigateur, ou de document pdf
+(voir le menu File).</p>
+<p>Vous pouvez naviguer entre les cellules avec les flèches Haut et Bas
+(essayez !), éditer chaque cellule en double-cliquant dessus, et
+exécuter la cellule en cours en tapant Ctrl-Enter. L’ensemble des
+raccourcis clavier s’affiche en cliquant sur la touche h.</p>
+<p>Voici pour démarrer deux cellules à compléter, une de texte puis une de
+code :</p>
+<section id="choisissez-votre-graine">
+<h4>Choisissez votre graîne<a class="headerlink" href="#choisissez-votre-graine" title="Link to this heading">#</a></h4>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="c1"># Quel est votre graine ?</span>
+</span><span data-line="2"><span class="c1"># Celle-ci servira à générer un graphe qui vous est propre</span>
+</span><span data-line="3"><span class="n">graine</span><span class="o">=</span><span class="mi">1</span>
+</span></pre></div>
+</div>
+<p>Chaque cellule de code fonctionne comme une console python classique.
+Vous pouvez en particulier utiliser la complétion (avec Tab) et demander
+de l’aide en ligne. Par exemple :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">import numpy as np
+</span><span data-line="2">?np.dot
+</span><span data-line="3">?np.random
+</span></pre></div>
+</div>
+</section>
+</section>
+<section id="generation-du-graphe">
+<h3>Génération du graphe<a class="headerlink" href="#generation-du-graphe" title="Link to this heading">#</a></h3>
+<p>On utilise un modèle de génération de graphes dit de Erdös et Renyi. On
+part d’un graphe dirigé complet à <span class="math notranslate nohighlight">\(nbVertices\)</span> sommets et chacune
+des <span class="math notranslate nohighlight">\(nbVertices(nbVertices-1)\)</span> arêtes dirigées est conservée avec
+probabilité <span class="math notranslate nohighlight">\(p\)</span> prise ici à <span class="math notranslate nohighlight">\(2/nbVertices\)</span> pour avoir un
+graphe dense mais pas trop.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
+</span><span data-line="2"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span data-line="3">
+</span><span data-line="4">
+</span><span data-line="5"><span class="k">def</span><span class="w"> </span><span class="nf">createGraph</span><span class="p">(</span><span class="n">nbVertices</span><span class="p">,</span><span class="n">randomSeed</span><span class="p">):</span>
+</span><span data-line="6">    <span class="n">G</span><span class="o">=</span><span class="n">nx</span><span class="o">.</span><span class="n">erdos_renyi_graph</span><span class="p">(</span><span class="n">nbVertices</span><span class="p">,</span><span class="mf">2.</span><span class="o">/</span><span class="n">nbVertices</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="n">randomSeed</span><span class="p">,</span><span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="7">    <span class="n">M</span><span class="o">=</span><span class="n">nx</span><span class="o">.</span><span class="n">adjacency_matrix</span><span class="p">(</span><span class="n">G</span><span class="p">)</span><span class="o">.</span><span class="n">toarray</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+</span><span data-line="8">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nbVertices</span><span class="p">):</span>
+</span><span data-line="9">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,:])</span>
+</span><span data-line="10">        <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">):</span>
+</span><span data-line="11">            <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span><span class="o">/=</span><span class="n">u</span>
+</span><span data-line="12">    <span class="n">U</span><span class="o">=</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones_like</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">identity</span><span class="p">(</span><span class="n">nbVertices</span><span class="p">))</span><span class="o">/</span><span class="p">(</span><span class="n">nbVertices</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</span><span data-line="13">    <span class="n">Unorm</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">U</span><span class="p">[</span><span class="mi">0</span><span class="p">,:])</span>
+</span><span data-line="14">    <span class="n">U</span><span class="o">=</span><span class="n">U</span><span class="o">/</span><span class="n">Unorm</span>
+</span><span data-line="15">    <span class="n">M</span><span class="o">=</span><span class="mf">0.85</span><span class="o">*</span><span class="n">M</span><span class="o">+</span><span class="mf">0.15</span><span class="o">*</span><span class="n">U</span>
+</span><span data-line="16">    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">nbVertices</span><span class="p">):</span>
+</span><span data-line="17">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,:])</span>
+</span><span data-line="18">        <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">):</span>
+</span><span data-line="19">            <span class="n">M</span><span class="p">[</span><span class="n">i</span><span class="p">,:]</span><span class="o">/=</span><span class="n">u</span>
+</span><span data-line="20">    <span class="k">return</span> <span class="n">M</span>
+</span></pre></div>
+</div>
+</section>
+</section>
+<section id="visualisation">
+<h2>Visualisation<a class="headerlink" href="#visualisation" title="Link to this heading">#</a></h2>
+<p>Pour avoir une idée de ce qu’est votre graphe, vous pouvez le visualisez
+grâce à la commande <em>draw</em>_<em>networkx</em></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+</span><span data-line="2"><span class="n">nbVertices</span><span class="o">=</span><span class="mi">15</span>
+</span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span data-line="4"><span class="n">G</span><span class="o">=</span><span class="n">nx</span><span class="o">.</span><span class="n">erdos_renyi_graph</span><span class="p">(</span><span class="n">nbVertices</span><span class="p">,</span><span class="mf">2.</span><span class="o">/</span><span class="n">nbVertices</span><span class="p">,</span><span class="n">seed</span><span class="o">=</span><span class="n">graine</span><span class="p">,</span><span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="5"><span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+</span><span data-line="6"><span class="n">nx</span><span class="o">.</span><span class="n">draw_networkx</span><span class="p">(</span><span class="n">G</span><span class="p">,</span><span class="n">with_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<img alt="../../_images/output_9_0.png" src="../../_images/output_9_0.png" />
+</section>
+<section id="calculs">
+<h2>Calculs<a class="headerlink" href="#calculs" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Créer une fonction qui calcule la probabilité stationnaire par
+résolution du système d’équation <span class="math notranslate nohighlight">\(\pi=\pi P\)</span> et
+<span class="math notranslate nohighlight">\(\sum_{i=1}^{nbVertices}\pi(i)=1\)</span>. Cette fonction retourne le
+vecteur de probabilité stationnaire mais aussi l’ordre de ces
+composantes. Pour un vecteur <span class="math notranslate nohighlight">\([0.2,0.4,0.3]\)</span>, on veut le
+vecteur <span class="math notranslate nohighlight">\([1,2,0]\)</span>. <strong>Rappel</strong> : en Python, les tableaux sont
+numérotés à partir de <span class="math notranslate nohighlight">\(0\)</span>. Rien de difficile ici, regarder la
+documentation des fonction numpy.argsort et numpy.flipud</p></li>
+<li><p>Créer une fonction qui simule la marche aléatoire avec un nombre de
+pas passé en paramètre. Cette fonction retourne le vecteur des
+fréquences empiriques ainsi l’ordre de ses composantes.</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">?np.argsort
+</span><span data-line="2">?np.flipud
+</span></pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span><span data-line="1">def with_eigenvals(b):
+</span><span data-line="2">    ?np.hstack
+</span><span data-line="3">    ?np.linalg.solve
+</span><span data-line="4">
+</span><span data-line="5">def random_walk(b,K):
+</span><span data-line="6">    ?np.random.choice
+</span></pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span data-line="2"><span class="c1"># Crée le ficher numero_de_casier.txt</span>
+</span><span data-line="3"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">casier</span><span class="p">)</span><span class="o">+</span><span class="s1">'.txt'</span><span class="p">,</span><span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span data-line="4">    <span class="k">for</span> <span class="n">noeuds</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">15</span><span class="p">,</span><span class="mi">150</span><span class="p">]:</span>
+</span><span data-line="5">        <span class="n">M</span><span class="o">=</span><span class="n">createGraph</span><span class="p">(</span><span class="n">noeuds</span><span class="p">,</span><span class="n">casier</span><span class="p">)</span>
+</span><span data-line="6">        <span class="n">u0</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span><span data-line="7">        <span class="n">a</span><span class="p">,</span><span class="n">b</span><span class="o">=</span><span class="n">with_eigenvals</span><span class="p">(</span><span class="n">M</span><span class="p">)</span>
+</span><span data-line="8">        <span class="n">t</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="o">-</span><span class="n">u0</span>
+</span><span data-line="9">        <span class="c1"># N° casier, nb de noeuds, temps de résolution du système linéaire</span>
+</span><span data-line="10">        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">casier</span><span class="p">)</span><span class="o">+</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">noeuds</span><span class="p">)</span><span class="o">+</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="o">+</span><span class="s2">"</span><span class="si">{0:.2E}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">t</span><span class="p">)</span><span class="o">+</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="11">        <span class="k">for</span> <span class="n">K</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1000</span><span class="p">,</span><span class="mi">10000</span><span class="p">,</span><span class="mi">100000</span><span class="p">,</span><span class="mi">1000000</span><span class="p">]:</span>
+</span><span data-line="12">            <span class="n">u0</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+</span><span data-line="13">            <span class="n">c</span><span class="p">,</span><span class="n">d</span><span class="o">=</span><span class="n">random_walk</span><span class="p">(</span><span class="n">M</span><span class="p">,</span><span class="n">K</span><span class="p">)</span>
+</span><span data-line="14">            <span class="c1"># Unité de temps = temps de résolution du système</span>
+</span><span data-line="15">            <span class="c1"># Durée de la simulation</span>
+</span><span data-line="16">            <span class="n">u</span><span class="o">=</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="o">-</span><span class="n">u0</span><span class="p">)</span><span class="o">/</span><span class="n">t</span>
+</span><span data-line="17">            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="si">{0:.1f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">+</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="18">            <span class="c1"># Norme de la différence entre pi_s et pi_m</span>
+</span><span data-line="19">            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"</span><span class="si">{0:.4f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="o">-</span><span class="n">d</span><span class="p">))</span><span class="o">+</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="20">            <span class="c1"># Nombre de composantes ordonnées différentes (avec une erreur relative supérieure à 1%)</span>
+</span><span data-line="21">            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">((</span><span class="n">b</span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="o">-</span><span class="n">d</span><span class="p">[</span><span class="n">c</span><span class="p">])</span><span class="o">/</span><span class="n">b</span><span class="p">[</span><span class="n">a</span><span class="p">])</span><span class="o">&gt;</span><span class="mf">0.01</span><span class="p">))</span><span class="o">+</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+</span></pre></div>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "processEscapes": true, "macros": {"R": "\\mathbb{R}", "N": "\\mathbb{N}", "E": "\\mathbf{E}", "P": "\\mathbf{P}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/vendor/mathjax/tex-mml-chtml.js?v=cadf963e"></script></body>
+</html>

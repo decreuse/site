@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Advanced theory of Markov processes, session 2025 - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Advanced theory of Markov processes, session 2025"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../../Research/research.html">Research</a></li><li class="link"><a href="../teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Research/research.html">Research projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Malliavin/mall.html">Malliavin calculus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Topology/topo.html">Point processes and topological algebra</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../UM6P/emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../UM6P/calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#avertissement">Avertissement</a></li>
+<li><a class="reference internal" href="#livre-de-reference">Livre de r&#233;f&#233;rence</a></li>
+<li><a class="reference internal" href="#evaluation">&#201;valuation</a><ul>
+<li><a class="reference internal" href="#ecrit-projet-slicing">&#201;crit : projet Slicing</a></li>
+<li><a class="reference internal" href="#oral-projet-chaine-de-markov">Oral : projet cha&#238;ne de Markov</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Advanced theory of Markov processes, session 2025</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="advanced-theory-of-markov-processes-session-2025">
+<h1>Advanced theory of Markov processes, session 2025<a class="headerlink" href="#advanced-theory-of-markov-processes-session-2025" title="Link to this heading">#</a></h1>
+<p>Official title of the course : <strong>Introduction to queueing theory</strong></p>
+<section id="avertissement">
+<h2>Avertissement<a class="headerlink" href="#avertissement" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Nous rappelons que le plagiat est interdit. Tout plagiat partiel ou total entre étudiants de l’UE, ou sur des ressources extérieures sera sanctionné par la note de 0, et pourra faire l’objet d’un signalement à l’administration pour une sanction plus forte.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>L’IA générative n’est pas considérée comme un auteur possible! Vous pouvez vous en servir mais pas recopier servilement ses sorties. Tout abus ou mésusage sera sanctionné.</p>
+</div>
+</section>
+<section id="livre-de-reference">
+<h2>Livre de référence<a class="headerlink" href="#livre-de-reference" title="Link to this heading">#</a></h2>
+<p>Voici <a class="reference download internal" download="" href="../../_downloads/9cb0e222b9d6bec801f9f02469715ac2/decreusefondmoyal.pdf"><code class="xref download docutils literal notranslate"><span class="pre">le</span> <span class="pre">livre</span> <span class="pre">de</span> <span class="pre">référence</span></code></a>, il va bien au delà du programme du module.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">Author</span> <span class="o">=</span> <span class="n">Decreusefond</span><span class="p">,</span> <span class="n">L</span><span class="o">.</span> <span class="ow">and</span> <span class="n">Moyal</span><span class="p">,</span> <span class="n">P</span><span class="o">.</span><span class="p">,</span>
+</span><span data-line="2"><span class="n">Publisher</span> <span class="o">=</span> <span class="n">Hermes</span><span class="p">,</span>
+</span><span data-line="3"><span class="n">Title</span> <span class="o">=</span> <span class="n">Modélisation</span> <span class="n">et</span> <span class="n">Analyse</span> <span class="n">Stochastiques</span> <span class="n">Des</span> <span class="n">Systèmes</span> <span class="n">de</span> <span class="n">Télécommunications</span><span class="p">,</span>
+</span><span data-line="4"><span class="n">Year</span> <span class="o">=</span> <span class="mi">2011</span>
+</span></pre></div>
+</div>
+</section>
+<section id="evaluation">
+<h2>Évaluation<a class="headerlink" href="#evaluation" title="Link to this heading">#</a></h2>
+<p>L’évaluation se fait sur projets. La note finale sera un mélange de l’évaluation de  vos performances écrites et orales.</p>
+<section id="ecrit-projet-slicing">
+<h3>Écrit : projet Slicing<a class="headerlink" href="#ecrit-projet-slicing" title="Link to this heading">#</a></h3>
+<p>Vous devez rendre 1 rapport en groupe de 1 ou 2 sur le modèle de slicing en 5G. L’énoncé et le papier de Morozov sont <a class="reference external" href="https://partage.imt.fr/index.php/s/tG7zFLTeLMwBqdb">disponibles en ligne</a></p>
+<p>Date limite des rendus : <strong>18 mai 2025</strong></p>
+<p>Une attention toute particulière sera donnée à la rédaction de vos rapports. Par exemple, un bout de code Python non explicité par ailleurs ne donnera aucun point. Le format privilégié est Jupyter notebook qui donne la possibilité d’intégrer à la fois le code Python, les calculs théoriques en Markdown, et la rédaction.</p>
+<p>Tous les rendus se font par envoi par mail à l’adresse laurent.decreusefond (at) telecom-paris.fr</p>
+<p>Si vous n’avez pas d’accusé de réception de ma part, relancez-moi.</p>
+</section>
+<section id="oral-projet-chaine-de-markov">
+<h3>Oral : projet chaîne de Markov<a class="headerlink" href="#oral-projet-chaine-de-markov" title="Link to this heading">#</a></h3>
+<ul>
+<li><p>La séance du <strong>19 mai de 16h à 17h40</strong> sera consacrée aux soutenances orales en <strong>distanciel</strong></p></li>
+<li><p>La soutenance de chaque équipe (la même que pour le rapport écrit) dure 10 minutes plus  5 minutes de questions. -</p></li>
+<li><p>La soutenance doit porter sur le projet “processus de Markov” (pageRank ou épidémiologie), vous devez en faire un résumé des points saillants du point de vue de la modélisation et des éventuelles difficultés numériques que vous avez rencontrées.</p>
+<blockquote>
+<div><p><a class="reference download internal" download="" href="../../_downloads/a50acd54cac84589f0d81cc457df17a6/pagerank_nim_notseven.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Projet</span> <span class="pre">chaînes</span> <span class="pre">de</span> <span class="pre">Markov</span></code></a></p>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script></body>
+</html>

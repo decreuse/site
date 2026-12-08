@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" data-accent-color="blue" data-content_root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Simulation - L. Decreusefond</title><link rel="shortcut icon" href="../../_static/tp_ipp.png"/><link rel="index" title="Index" href="../../genindex.html" /><link rel="search" title="Search" href="../../search.html" /><script>
+    function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
+    setColorMode(localStorage._theme||"auto");
+  </script><link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=e1a1ceaf" />
+    <link rel="stylesheet" type="text/css" href="../../_static/shibuya.css?v=2ceb65ce" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link media="print" rel="stylesheet" type="text/css" href="../../_static/print.css?v=20ff2c19" />
+    <link rel="stylesheet" type="text/css" href="../../_static/vendor/inter/inter.css?v=e6ad012c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=53914598" />
+    
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>
+    
+  <meta property="og:type" content="website"/><meta property="og:title" content="Simulation"/>
+    <meta name="twitter:card" content="summary"/>
+  </head>
+<body><div class="sy-head">
+  <div class="sy-head-blur"></div>
+  <div class="sy-head-inner sy-container mx-auto">
+    <a class="sy-head-brand" href="../../index.html">
+      
+      
+      <strong>L. Decreusefond</strong>
+    </a>
+    <div class="sy-head-nav" id="head-nav">
+      <nav class="sy-head-links"><ul><li class="link"><a href="../../Research/research.html">Research</a></li><li class="link"><a href="../teaching.html">Teaching</a></li><li class="link"><a href="../../publications.html">Publications</a></li><li class="link"><a href="../../contact.html">Contact</a></li></ul></nav>
+      <div class="sy-head-extra flex items-center print:hidden"><form class="searchbox flex items-center" action="../../search.html" method="get">
+  <input type="text" name="q" placeholder="Search" />
+  <kbd>/</kbd>
+</form><div class="sy-head-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div></div>
+    </div>
+    <div class="sy-head-actions flex items-center shrink-0 print:hidden"><button class="js-theme theme-switch flex items-center"
+data-aria-auto="Switch to light color mode"
+data-aria-light="Switch to dark color mode"
+data-aria-dark="Switch to auto color mode">
+<i class="i-lucide theme-icon"></i>
+</button><button class="md:hidden flex items-center js-menu" aria-label="Menu" type="button" aria-controls="head-nav" aria-expanded="false">
+        <div class="hamburger">
+          <span class="hamburger_1"></span>
+          <span class="hamburger_2"></span>
+          <span class="hamburger_3"></span>
+        </div>
+      </button>
+    </div>
+  </div>
+</div>
+<div class="sy-page sy-container flex mx-auto">
+  <aside id="lside" class="sy-lside md:w-72 md:shrink-0 print:hidden">
+    <div class="sy-lside-inner md:sticky">
+      <div class="sy-scrollbar p-6">
+        <div class="globaltoc" data-expand-depth="1"><ul>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../Research/research.html">Research projects</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Malliavin/mall.html">Malliavin calculus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Stein/stein.html">Stein&#8217;s method in functional settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../Research/Topology/topo.html">Point processes and topological algebra</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../teaching.html">Enseignement</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../MPRO/mpro.html">Module FAT du MPRO, session 2025</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../MALL/mall_saclay.html">Calcul de Malliavin - Universit&#233; Paris-Saclay</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../ENSAE/site_ensae.html">ENSAE : analyse fonctionnelle et analyse convexe</a></li>
+<li class="toctree-l2"><a class="reference internal" href="emines.html">Cours de probabilit&#233;s (CI2A)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="calcul_integral.html">Cours de calcul int&#233;gral (CI1A)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../publications.html">Publications</a></li>
+<li class="toctree-l1 _expand"><a class="reference internal" href="../../contact.html">Office &amp; Postal address</a></li>
+</ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <div class="lside-overlay js-menu" role="button" aria-label="Close left sidebar" aria-controls="lside" aria-expanded="false"></div>
+  <aside id="rside" class="sy-rside pb-3 w-64 shrink-0 order-last">
+    <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
+      <i class="i-lucide close"></i>
+    </button>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#">Simulation</a><ul>
+<li><a class="reference internal" href="#construction-de-variables-aleatoires-de-loi-exponentielle">Construction de variables aléatoires de loi exponentielle</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#loi-de-laplace">Loi de Laplace</a></li>
+<li><a class="reference internal" href="#loi-gaussienne-par-rejet">Loi gaussienne par rejet</a><ul>
+<li><a class="reference internal" href="#file-dattente-geo-geo-1">File d’attente Geo/Geo/1</a><ul>
+<li><a class="reference internal" href="#remarques">Remarques</a><ul>
+<li><a class="reference internal" href="#explication">Explication</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#estimation-par-les-moyennes-de-cesaro">Estimation par les moyennes de Césaro</a></li>
+<li><a class="reference internal" href="#estimation-directe">Estimation directe</a></li>
+<li><a class="reference internal" href="#calcul-algebrique-de-la-probabilite-stationnaire">Calcul algébrique de la probabilité stationnaire</a></li>
+<li><a class="reference internal" href="#simulation-regenerative">Simulation régénérative</a><ul>
+<li><a class="reference internal" href="#estimation-de-pi">Estimation de pi</a></li>
+</ul>
+</li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+  </aside>
+  <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
+  <main class="sy-main w-full max-sm:max-w-full print:pt-6">
+<div class="sy-breadcrumbs" role="navigation">
+  <div class="sy-breadcrumbs-inner flex items-center">
+    <div class="md:hidden mr-3">
+      <button class="js-menu" aria-label="Menu" type="button" aria-controls="lside" aria-expanded="false">
+        <i class="i-lucide menu"></i>
+      </button>
+    </div>
+    <ol class="flex-1" itemscope itemtype="https://schema.org/BreadcrumbList"><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a itemprop="item" href="../../index.html"><span itemprop="name">L. Decreusefond</span></a>
+        <span>/</span>
+        <meta itemprop="position" content="1" />
+      </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <strong itemprop="name">Simulation</strong>
+        <meta itemprop="position" content="2" />
+      </li></ol>
+    <div class="xl:hidden ml-1">
+      <button class="js-menu" aria-label="Show table of contents" type="button" aria-controls="rside"
+        aria-expanded="false">
+        <i class="i-lucide outdent"></i>
+      </button>
+    </div>
+  </div>
+</div><div class="flex flex-col break-words justify-between">
+      <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
+  <article class="yue" role="main">
+          <section id="simulation">
+<h1>Simulation<a class="headerlink" href="#simulation" title="Link to this heading">#</a></h1>
+<section id="construction-de-variables-aleatoires-de-loi-exponentielle">
+<h2>Construction de variables aléatoires de loi exponentielle<a class="headerlink" href="#construction-de-variables-aleatoires-de-loi-exponentielle" title="Link to this heading">#</a></h2>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[X=-\frac{1}{\lambda}\ln U\]</div>
+</div>
+<p>où <span class="math notranslate nohighlight">\(U\)</span> est une uniforme sur <span class="math notranslate nohighlight">\([0,1]\)</span></p>
+<ul class="simple">
+<li><p>la fonction map applique la fonction <span class="math notranslate nohighlight">\(\exp(-x)\)</span> à tous les
+points de la liste /bins/, ce qui permet de tracer la densité
+théorique sur l’histogramme</p></li>
+<li><p>la variable /bins/ représente le nombre d’intervalles sur lequel est
+construit l’histogramme</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span data-line="4"><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span data-line="5">
+</span><span data-line="6">
+</span><span data-line="7"><span class="n">n</span><span class="o">=</span><span class="mi">3</span>
+</span><span data-line="8"><span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
+</span><span data-line="9"><span class="n">tableau</span><span class="o">=-</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="n">n</span><span class="p">))</span>
+</span><span data-line="10"><span class="n">counts</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">tableau</span><span class="p">,</span><span class="n">bins</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</span><span data-line="11"><span class="n">y</span><span class="o">=</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">),</span><span class="n">bins</span><span class="o">+</span><span class="n">bins</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span>
+</span><span data-line="12"><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">counts</span><span class="p">,</span><span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="13"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span><span class="nb">list</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+</span><span data-line="14"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<img alt="../../_images/output_2_0.png" src="../../_images/output_2_0.png" />
+</section>
+</section>
+<section id="loi-de-laplace">
+<h1>Loi de Laplace<a class="headerlink" href="#loi-de-laplace" title="Link to this heading">#</a></h1>
+<ul>
+<li><p>Selon le texte 3 du rapport de la préparation agreg marocaine, la loi
+de Laplace qui a pour densité</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac12 \exp(-|x|)\]</div>
+</div>
+</li>
+</ul>
+<p>se construit comme le produit d’une variable aléatoire de Bernoulli de
+paramètre <span class="math notranslate nohighlight">\(1/2\)</span> et d’une autre variable aléatoire indépendante de
+loi exponentielle de paramètre <span class="math notranslate nohighlight">\(1\)</span>.</p>
+<ul class="simple">
+<li><p>On utilise ce schéma pour simuler de telles variables et on compare
+l’histogramme empirique ainsi obtenu à la densité théorique.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span data-line="2"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span data-line="4">
+</span><span data-line="5">
+</span><span data-line="6"><span class="n">n</span><span class="o">=</span><span class="mi">5</span>
+</span><span data-line="7"><span class="n">plt</span><span class="o">.</span><span class="n">clf</span><span class="p">()</span>
+</span><span data-line="8">
+</span><span data-line="9"><span class="k">def</span><span class="w"> </span><span class="nf">bernoulli</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+</span><span data-line="10">    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;=</span><span class="n">p</span><span class="p">:</span>
+</span><span data-line="11">        <span class="k">return</span> <span class="mi">1</span>
+</span><span data-line="12">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="13">        <span class="k">return</span> <span class="o">-</span><span class="mi">1</span>
+</span><span data-line="14">
+</span><span data-line="15"><span class="n">v</span><span class="o">=</span><span class="p">[</span><span class="n">bernoulli</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="n">n</span><span class="p">)]</span>
+</span><span data-line="16"><span class="n">y</span><span class="o">=-</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="n">n</span><span class="p">))</span>
+</span><span data-line="17"><span class="n">tableau</span><span class="o">=</span><span class="n">y</span><span class="o">*</span><span class="n">v</span>
+</span><span data-line="18"><span class="n">counts</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">tableau</span><span class="p">,</span><span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</span><span data-line="19"><span class="n">y</span><span class="o">=</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)),</span><span class="n">bins</span><span class="p">)</span>
+</span><span data-line="20"><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">counts</span><span class="p">,</span><span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="21"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span><span class="nb">list</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+</span><span data-line="22"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<img alt="../../_images/output_4_0.png" src="../../_images/output_4_0.png" />
+</section>
+<section id="loi-gaussienne-par-rejet">
+<h1>Loi gaussienne par rejet<a class="headerlink" href="#loi-gaussienne-par-rejet" title="Link to this heading">#</a></h1>
+<ul>
+<li><p>On voit assez facilement que</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\sup_{x\in\mathbf R} \frac{\exp(-x^2/2)/\sqrt{2\pi}}{\exp(-|x|)/2}=\sqrt{e}\]</div>
+</div>
+<p>ce qui revient à dire que</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{1}{\sqrt{2\pi}}\exp(-\frac{x^2}{2})\le \sqrt{e}\  \frac{1}{2}\exp(-|x|)\]</div>
+</div>
+<p>donc on peut appliquer la méthode du rejet pour simuler une
+gaussienne à partir de la simulation d’une loi de Laplace.</p>
+</li>
+<li><p>Comme <span class="math notranslate nohighlight">\(\sqrt{e}\simeq 1.65\)</span>, il faudra en moyenne <span class="math notranslate nohighlight">\(1.65\)</span>
+tirages de la loi de Laplace, soit plus de 3 appels au générateur
+aléatoire, pour un tirage de gaussienne. C’est moins performant que
+la méthode de Rayleigh.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">def</span><span class="w"> </span><span class="nf">laplace</span><span class="p">():</span>
+</span><span data-line="2">    <span class="k">return</span> <span class="o">-</span><span class="n">bernoulli</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="o">*</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">())</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="k">def</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span data-line="5">    <span class="k">return</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="o">/</span><span class="mi">2</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">pi</span><span class="p">)</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="k">def</span><span class="w"> </span><span class="nf">g</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+</span><span data-line="8">    <span class="k">return</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+</span><span data-line="9">
+</span><span data-line="10"><span class="k">def</span><span class="w"> </span><span class="nf">gaussienne</span><span class="p">():</span>
+</span><span data-line="11">    <span class="n">y</span><span class="o">=</span><span class="n">laplace</span><span class="p">()</span>
+</span><span data-line="12">    <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span>
+</span><span data-line="13">    <span class="k">while</span><span class="p">(</span><span class="n">f</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="o">&lt;=</span><span class="n">exp</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="o">*</span><span class="n">u</span><span class="o">*</span><span class="n">g</span><span class="p">(</span><span class="n">y</span><span class="p">)):</span>
+</span><span data-line="14">        <span class="n">y</span><span class="o">=</span><span class="n">laplace</span><span class="p">()</span>
+</span><span data-line="15">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span>
+</span><span data-line="16">    <span class="k">return</span> <span class="n">y</span>
+</span><span data-line="17">
+</span><span data-line="18"><span class="n">tableau</span><span class="o">=</span><span class="p">[</span><span class="n">gaussienne</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="o">**</span><span class="mi">5</span><span class="p">)]</span>
+</span><span data-line="19"><span class="n">counts</span><span class="p">,</span> <span class="n">bins</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">histogram</span><span class="p">(</span><span class="n">tableau</span><span class="p">,</span><span class="n">bins</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+</span><span data-line="20"><span class="n">y</span><span class="o">=</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">f</span><span class="p">(</span><span class="n">x</span><span class="p">),</span><span class="n">bins</span><span class="p">)</span>
+</span><span data-line="21"><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">bins</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">bins</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">counts</span><span class="p">,</span><span class="n">density</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span data-line="22"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">bins</span><span class="p">,</span><span class="nb">list</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+</span><span data-line="23"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<img alt="../../_images/output_6_0.png" src="../../_images/output_6_0.png" />
+<section id="file-dattente-geo-geo-1">
+<h2>File d’attente Geo/Geo/1<a class="headerlink" href="#file-dattente-geo-geo-1" title="Link to this heading">#</a></h2>
+<ul>
+<li><p>On considère la file Geo/Geo/1 décrite dans le texte 4. Dans cette
+file, il y a un seul serveur et une file d’attente infinie. À chaque
+instant, il y a une arrivée avec probabilité <span class="math notranslate nohighlight">\(p\)</span> et un départ
+avec probabilité <span class="math notranslate nohighlight">\(q\)</span>.</p></li>
+<li><p>Cela signifie que le temps entre deux arrivées suit une loi
+géométrique de paramètre <span class="math notranslate nohighlight">\(p\)</span> et les temps de service une loi
+géométrique de paramètre <span class="math notranslate nohighlight">\(q\)</span>.</p></li>
+<li><p>La simulation consiste à partir d’un état <span class="math notranslate nohighlight">\(x_0\)</span> choisi par
+l’utilisateur et on utilise l’algorithme du poly.</p></li>
+<li><p>Ici, les transitions sont simples</p>
+<ul>
+<li><p>si <span class="math notranslate nohighlight">\(x=0\)</span>, alors on passe à l’état <span class="math notranslate nohighlight">\(1\)</span> avec probabilité
+<span class="math notranslate nohighlight">\(p\)</span> et on reste en <span class="math notranslate nohighlight">\(0\)</span> sinon</p></li>
+<li><p>si <span class="math notranslate nohighlight">\(x&gt;0\)</span>, on passe en <span class="math notranslate nohighlight">\(x+1\)</span> avec probabilité
+<span class="math notranslate nohighlight">\(p(1-q)\)</span>, en <span class="math notranslate nohighlight">\(x-1\)</span> avec probabilité <span class="math notranslate nohighlight">\(q(1-p)\)</span>,
+sinon on reste en <span class="math notranslate nohighlight">\(x\)</span>.</p></li>
+<li><p>Du point de vue de la simulation, on pose</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[r_1=p(1-q), \ r_2=r1+q(1-p)\]</div>
+</div>
+<p>si le nombre aléatoire <span class="math notranslate nohighlight">\(u\)</span> est inférieur à <span class="math notranslate nohighlight">\(r_1\)</span>, on
+augmente <span class="math notranslate nohighlight">\(x\)</span> de <span class="math notranslate nohighlight">\(1\)</span>. Sinon et si <span class="math notranslate nohighlight">\(u\)</span> est
+inférieur à <span class="math notranslate nohighlight">\(r_2\)</span>, on diminue <span class="math notranslate nohighlight">\(x\)</span> de <span class="math notranslate nohighlight">\(1\)</span>. Sinon
+on ne fait rien.</p>
+</li>
+</ul>
+</li>
+</ul>
+<section id="remarques">
+<h3>Remarques<a class="headerlink" href="#remarques" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>en faisant varier les valeurs relatives de <span class="math notranslate nohighlight">\(p\)</span> et <span class="math notranslate nohighlight">\(q\)</span>, on
+constate aisément deux comportements</p>
+<ul>
+<li><p>si <span class="math notranslate nohighlight">\(p&gt;q\)</span> alors très rapidement, on quitte l’état <span class="math notranslate nohighlight">\(0\)</span>
+et la valeur du nombre de clients dans le système semble tendre
+vers l’infini.</p></li>
+<li><p>si <span class="math notranslate nohighlight">\(q&lt;p\)</span>, on repasse très souvent par <span class="math notranslate nohighlight">\(0\)</span>, ce qui
+semble dire qu’il est récurrent.</p></li>
+</ul>
+</li>
+<li><p>le cas limite où <span class="math notranslate nohighlight">\(p=q\)</span> est un peu plus compliqué à observer. On
+se rend compte que l’on revient à <span class="math notranslate nohighlight">\(0\)</span> mais que le temps entre
+deux passages à <span class="math notranslate nohighlight">\(0\)</span> est assez long. En fait, on montre que dans
+ce cas, la chaîne est récurrente nulle : le temps de retour à
+<span class="math notranslate nohighlight">\(0\)</span> est fini mais d’espérance infinie.</p></li>
+</ul>
+<section id="explication">
+<h4>Explication<a class="headerlink" href="#explication" title="Link to this heading">#</a></h4>
+<p>On peut réécrire</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[p&lt;q \Longleftrightarrow \frac{1}{q}&lt;\frac{1}{p}\]</div>
+</div>
+<p>ce qui revient à dire que</p>
+<p>/Le terme de service moyen est strictement inférieur au temps moyen
+entre deux arrivées/</p>
+<p>Il est donc logique après un petit moment de réflexion, que le système
+ne sature pas. A contrario, si <span class="math notranslate nohighlight">\(q&gt;p\)</span>, il arrive plusieurs clients
+pendant la durée d’un service</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span data-line="2"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span data-line="4">
+</span><span data-line="5">
+</span><span data-line="6"><span class="k">def</span><span class="w"> </span><span class="nf">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">):</span>
+</span><span data-line="7">    <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
+</span><span data-line="8">        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;=</span><span class="n">p</span><span class="p">):</span>
+</span><span data-line="9">            <span class="k">return</span> <span class="mi">1</span>
+</span><span data-line="10">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="11">            <span class="k">return</span> <span class="mi">0</span>
+</span><span data-line="12">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="13">        <span class="n">r1</span><span class="o">=</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">q</span><span class="p">)</span>
+</span><span data-line="14">        <span class="n">r2</span><span class="o">=</span><span class="n">r1</span><span class="o">+</span><span class="n">q</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span>
+</span><span data-line="15">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span>
+</span><span data-line="16">        <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r1</span><span class="p">):</span>
+</span><span data-line="17">            <span class="k">return</span> <span class="n">x</span><span class="o">+</span><span class="mi">1</span>
+</span><span data-line="18">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="19">            <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r2</span><span class="p">):</span>
+</span><span data-line="20">                <span class="k">return</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span>
+</span><span data-line="21">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="22">                <span class="k">return</span> <span class="n">x</span>
+</span><span data-line="23">
+</span><span data-line="24">
+</span><span data-line="25"><span class="n">x</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="26"><span class="n">etats</span><span class="o">=</span><span class="p">[]</span>
+</span><span data-line="27"><span class="n">N</span><span class="o">=</span><span class="mi">1000</span>
+</span><span data-line="28"><span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+</span><span data-line="29">    <span class="n">etats</span><span class="o">+=</span><span class="p">[</span><span class="n">x</span><span class="p">]</span>
+</span><span data-line="30">    <span class="n">x</span><span class="o">=</span><span class="n">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.25</span><span class="p">)</span>
+</span><span data-line="31"><span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">)),</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">etats</span><span class="p">),</span><span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</span><span data-line="32"><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</span></pre></div>
+</div>
+<img alt="../../_images/output_8_0.png" src="../../_images/output_8_0.png" />
+</section>
+</section>
+</section>
+</section>
+<section id="estimation-par-les-moyennes-de-cesaro">
+<h1>Estimation par les moyennes de Césaro<a class="headerlink" href="#estimation-par-les-moyennes-de-cesaro" title="Link to this heading">#</a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">def</span><span class="w"> </span><span class="nf">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">):</span>
+</span><span data-line="2">    <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
+</span><span data-line="3">        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;=</span><span class="n">p</span><span class="p">):</span>
+</span><span data-line="4">            <span class="k">return</span> <span class="mi">1</span>
+</span><span data-line="5">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="6">            <span class="k">return</span> <span class="mi">0</span>
+</span><span data-line="7">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="8">        <span class="n">r1</span><span class="o">=</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">q</span><span class="p">)</span>
+</span><span data-line="9">        <span class="n">r2</span><span class="o">=</span><span class="n">r1</span><span class="o">+</span><span class="n">q</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span>
+</span><span data-line="10">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span>
+</span><span data-line="11">        <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r1</span><span class="p">):</span>
+</span><span data-line="12">            <span class="k">return</span> <span class="n">x</span><span class="o">+</span><span class="mi">1</span>
+</span><span data-line="13">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="14">            <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r2</span><span class="p">):</span>
+</span><span data-line="15">                <span class="k">return</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span>
+</span><span data-line="16">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="17">                <span class="k">return</span> <span class="n">x</span>
+</span><span data-line="18">
+</span><span data-line="19">
+</span><span data-line="20"><span class="n">N</span><span class="o">=</span><span class="mi">100000</span>
+</span><span data-line="21"><span class="n">cumul</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="22"><span class="n">x</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="23"><span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+</span><span data-line="24">    <span class="n">x</span><span class="o">=</span><span class="n">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.6</span><span class="p">)</span>
+</span><span data-line="25">    <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">2</span><span class="p">):</span>
+</span><span data-line="26">        <span class="n">cumul</span> <span class="o">+=</span><span class="mi">1</span>
+</span><span data-line="27"><span class="n">cumul</span><span class="o">/</span><span class="n">N</span>
+</span></pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="mf">0.18486</span>
+</span></pre></div>
+</div>
+</section>
+<section id="estimation-directe">
+<h1>Estimation directe<a class="headerlink" href="#estimation-directe" title="Link to this heading">#</a></h1>
+<p>pas ce qui était demandé</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">N</span><span class="o">=</span><span class="mi">100000</span>
+</span><span data-line="2"><span class="n">x</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="3"><span class="n">K</span><span class="o">=</span><span class="mi">1000</span>
+</span><span data-line="4"><span class="n">cumul</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="5"><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">K</span><span class="p">):</span>
+</span><span data-line="6">    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+</span><span data-line="7">        <span class="n">x</span><span class="o">=</span><span class="n">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.6</span><span class="p">)</span>
+</span><span data-line="8">    <span class="k">if</span><span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">2</span><span class="p">):</span>
+</span><span data-line="9">        <span class="n">cumul</span><span class="o">+=</span><span class="mi">1</span>
+</span><span data-line="10"><span class="n">cumul</span><span class="o">/</span><span class="n">K</span>
+</span></pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="mf">0.18</span>
+</span></pre></div>
+</div>
+</section>
+<section id="calcul-algebrique-de-la-probabilite-stationnaire">
+<h1>Calcul algébrique de la probabilité stationnaire<a class="headerlink" href="#calcul-algebrique-de-la-probabilite-stationnaire" title="Link to this heading">#</a></h1>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">p</span><span class="o">=</span><span class="mf">0.5</span>
+</span><span data-line="2"><span class="n">pbar</span><span class="o">=</span><span class="mf">0.5</span>
+</span><span data-line="3"><span class="n">q</span><span class="o">=</span><span class="mf">0.6</span>
+</span><span data-line="4"><span class="n">qbar</span><span class="o">=</span><span class="mi">1</span><span class="o">-</span><span class="n">q</span>
+</span><span data-line="5"><span class="n">A</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">pbar</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">q</span><span class="o">*</span><span class="n">pbar</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="n">p</span><span class="p">,</span><span class="n">p</span><span class="o">*</span><span class="n">q</span><span class="o">+</span><span class="n">pbar</span><span class="o">*</span><span class="n">qbar</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">q</span><span class="o">*</span><span class="n">pbar</span><span class="p">,</span><span class="mi">0</span><span class="p">],[</span><span class="mi">0</span><span class="p">,</span><span class="n">p</span><span class="o">*</span><span class="n">qbar</span><span class="p">,</span><span class="n">p</span><span class="o">*</span><span class="n">q</span><span class="o">+</span><span class="n">pbar</span><span class="o">*</span><span class="n">qbar</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">q</span><span class="p">],[</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">]])</span>
+</span><span data-line="6"><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">]))</span>
+</span></pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">array</span><span class="p">([</span><span class="mf">0.24107143</span><span class="p">,</span> <span class="mf">0.40178571</span><span class="p">,</span> <span class="mf">0.26785714</span><span class="p">,</span> <span class="mf">0.08928571</span><span class="p">])</span>
+</span></pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">def</span><span class="w"> </span><span class="nf">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">):</span>
+</span><span data-line="2">    <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
+</span><span data-line="3">        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;=</span><span class="n">p</span><span class="p">):</span>
+</span><span data-line="4">            <span class="k">return</span> <span class="mi">1</span>
+</span><span data-line="5">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="6">            <span class="k">return</span> <span class="mi">0</span>
+</span><span data-line="7">    <span class="k">elif</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">3</span><span class="p">):</span>
+</span><span data-line="8">        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;</span><span class="n">q</span><span class="p">):</span>
+</span><span data-line="9">            <span class="k">return</span> <span class="mi">2</span>
+</span><span data-line="10">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="11">            <span class="k">return</span> <span class="mi">3</span>
+</span><span data-line="12">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="13">        <span class="n">r1</span><span class="o">=</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">q</span><span class="p">)</span>
+</span><span data-line="14">        <span class="n">r2</span><span class="o">=</span><span class="n">r1</span><span class="o">+</span><span class="n">q</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span>
+</span><span data-line="15">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span>
+</span><span data-line="16">        <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r1</span><span class="p">):</span>
+</span><span data-line="17">            <span class="k">return</span> <span class="n">x</span><span class="o">+</span><span class="mi">1</span>
+</span><span data-line="18">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="19">            <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r2</span><span class="p">):</span>
+</span><span data-line="20">                <span class="k">return</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span>
+</span><span data-line="21">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="22">                <span class="k">return</span> <span class="n">x</span>
+</span><span data-line="23">
+</span><span data-line="24"><span class="n">N</span><span class="o">=</span><span class="mi">1000000</span>
+</span><span data-line="25"><span class="n">pi_</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</span><span data-line="26"><span class="n">x</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="27"><span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+</span><span data-line="28">    <span class="n">x</span><span class="o">=</span><span class="n">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.6</span><span class="p">)</span>
+</span><span data-line="29">    <span class="n">pi_</span><span class="p">[</span><span class="n">x</span><span class="p">]</span><span class="o">+=</span><span class="mi">1</span>
+</span><span data-line="30">
+</span><span data-line="31"><span class="n">pi_</span><span class="o">/</span><span class="n">N</span>
+</span></pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">array</span><span class="p">([</span><span class="mf">0.241419</span><span class="p">,</span> <span class="mf">0.401801</span><span class="p">,</span> <span class="mf">0.267611</span><span class="p">,</span> <span class="mf">0.089169</span><span class="p">])</span>
+</span></pre></div>
+</div>
+</section>
+<section id="simulation-regenerative">
+<h1>Simulation régénérative<a class="headerlink" href="#simulation-regenerative" title="Link to this heading">#</a></h1>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\pi(y) = \frac{\sum_{j=1}^K N_{xy}^j}{\sum_{j=1}^k L^j}\]</div>
+</div>
+<p>où - <span class="math notranslate nohighlight">\(N_{xy}^j\)</span> =nb de visites à <span class="math notranslate nohighlight">\(y\)</span> dans la <span class="math notranslate nohighlight">\(j\)</span>-ième
+excursion - <span class="math notranslate nohighlight">\(L^j\)</span> = longueur de la <span class="math notranslate nohighlight">\(j\)</span>-ième excursion</p>
+<p>VOir Asmussen, Applied probabilities and queues</p>
+<p><a class="reference external" href="https://nextcloud.r2.enst.fr/nextcloud/index.php/s/gYSfF4AFjYX429T">https://nextcloud.r2.enst.fr/nextcloud/index.php/s/gYSfF4AFjYX429T</a></p>
+<p>page 174</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">def</span><span class="w"> </span><span class="nf">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">):</span>
+</span><span data-line="2">    <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">0</span><span class="p">):</span>
+</span><span data-line="3">        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;=</span><span class="n">p</span><span class="p">):</span>
+</span><span data-line="4">            <span class="k">return</span> <span class="mi">1</span>
+</span><span data-line="5">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="6">            <span class="k">return</span> <span class="mi">0</span>
+</span><span data-line="7">    <span class="k">elif</span> <span class="p">(</span><span class="n">x</span><span class="o">==</span><span class="mi">3</span><span class="p">):</span>
+</span><span data-line="8">        <span class="k">if</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span><span class="o">&lt;</span><span class="n">q</span><span class="p">):</span>
+</span><span data-line="9">            <span class="k">return</span> <span class="mi">2</span>
+</span><span data-line="10">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="11">            <span class="k">return</span> <span class="mi">3</span>
+</span><span data-line="12">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="13">        <span class="n">r1</span><span class="o">=</span><span class="n">p</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">q</span><span class="p">)</span>
+</span><span data-line="14">        <span class="n">r2</span><span class="o">=</span><span class="n">r1</span><span class="o">+</span><span class="n">q</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">p</span><span class="p">)</span>
+</span><span data-line="15">        <span class="n">u</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">()</span>
+</span><span data-line="16">        <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r1</span><span class="p">):</span>
+</span><span data-line="17">            <span class="k">return</span> <span class="n">x</span><span class="o">+</span><span class="mi">1</span>
+</span><span data-line="18">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="19">            <span class="k">if</span> <span class="p">(</span><span class="n">u</span><span class="o">&lt;=</span><span class="n">r2</span><span class="p">):</span>
+</span><span data-line="20">                <span class="k">return</span> <span class="n">x</span><span class="o">-</span><span class="mi">1</span>
+</span><span data-line="21">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="22">                <span class="k">return</span> <span class="n">x</span>
+</span><span data-line="23">
+</span><span data-line="24">
+</span><span data-line="25">
+</span><span data-line="26"><span class="n">K</span><span class="o">=</span><span class="mi">1000</span>
+</span><span data-line="27"><span class="n">visites_</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">K</span><span class="p">,</span><span class="mi">4</span><span class="p">))</span>
+</span><span data-line="28"><span class="n">longueurs_</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">K</span><span class="p">)</span>
+</span><span data-line="29"><span class="n">k</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="30"><span class="k">while</span><span class="p">(</span><span class="n">k</span><span class="o">&lt;</span><span class="n">K</span><span class="p">):</span>
+</span><span data-line="31">    <span class="n">x</span><span class="o">=</span><span class="mi">0</span>
+</span><span data-line="32">    <span class="n">y</span><span class="o">=</span><span class="n">transition</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.6</span><span class="p">)</span>
+</span><span data-line="33">    <span class="k">while</span><span class="p">(</span><span class="n">y</span> <span class="o">!=</span><span class="n">x</span><span class="p">):</span>
+</span><span data-line="34">        <span class="n">visites_</span><span class="p">[</span><span class="n">k</span><span class="p">,</span><span class="n">y</span><span class="p">]</span><span class="o">+=</span><span class="mi">1</span>
+</span><span data-line="35">        <span class="n">longueurs_</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">+=</span><span class="mi">1</span>
+</span><span data-line="36">        <span class="n">y</span><span class="o">=</span><span class="n">transition</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="mf">0.5</span><span class="p">,</span><span class="mf">0.6</span><span class="p">)</span>
+</span><span data-line="37">    <span class="n">k</span><span class="o">+=</span><span class="mi">1</span>
+</span></pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">4</span><span class="p">):</span>
+</span><span data-line="2">        <span class="n">L</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">longueurs_</span><span class="p">)</span>
+</span><span data-line="3">        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">visites_</span><span class="p">[:,</span><span class="n">i</span><span class="p">])</span><span class="o">/</span><span class="n">L</span><span class="p">)</span>
+</span></pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="mi">1</span> <span class="mf">0.41118944735046625</span>
+</span><span data-line="2"><span class="mi">2</span> <span class="mf">0.26381623834432566</span>
+</span><span data-line="3"><span class="mi">3</span> <span class="mf">0.09756652262906527</span>
+</span></pre></div>
+</div>
+<section id="estimation-de-pi">
+<h2>Estimation de pi<a class="headerlink" href="#estimation-de-pi" title="Link to this heading">#</a></h2>
+<p>On tire des points <span class="math notranslate nohighlight">\((U_i,V_i)\)</span> uniformément dans le carré
+<span class="math notranslate nohighlight">\([0,1]\times [0,1]\)</span>. D’après la loi forte des grands nombres</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\frac{1}{N} \sum_{i=1}^N \mathbf 1_{\{U_i^2+V_i^2\le 1\}}\longrightarrow \frac{\pi}{4}\]</div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+</span><span data-line="3"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span data-line="4"><span class="kn">import</span><span class="w"> </span><span class="nn">scipy</span>
+</span><span data-line="5"><span class="kn">from</span><span class="w"> </span><span class="nn">pylab</span><span class="w"> </span><span class="kn">import</span><span class="o">*</span>
+</span><span data-line="6"><span class="kn">import</span><span class="w"> </span><span class="nn">pylab</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pylab</span>
+</span><span data-line="7">
+</span><span data-line="8">
+</span><span data-line="9"><span class="n">N</span><span class="o">=</span><span class="mi">10</span><span class="o">**</span><span class="mi">2</span>
+</span><span data-line="10"><span class="n">u</span><span class="o">=</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
+</span><span data-line="11"><span class="n">v</span><span class="o">=</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">rand</span><span class="p">(</span><span class="n">N</span><span class="p">)</span><span class="o">-</span><span class="mi">1</span>
+</span><span data-line="12"><span class="n">frequence</span><span class="o">=</span><span class="nb">sum</span><span class="p">(</span><span class="n">u</span><span class="o">**</span><span class="mi">2</span><span class="o">+</span><span class="n">v</span><span class="o">**</span><span class="mi">2</span><span class="o">&lt;=</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="mf">1.0</span><span class="o">/</span><span class="n">N</span>
+</span><span data-line="13"><span class="n">variance</span><span class="o">=</span><span class="n">frequence</span><span class="o">*</span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="n">frequence</span><span class="p">)</span>
+</span><span data-line="14"><span class="nb">print</span> <span class="s2">"estimation de pi "</span><span class="p">,</span> <span class="mi">4</span><span class="o">*</span><span class="n">frequence</span>
+</span><span data-line="15"><span class="nb">print</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">intervalle de confiance à 95% "</span><span class="p">,</span><span class="mi">4</span><span class="o">*</span><span class="p">(</span><span class="n">frequence</span><span class="o">-</span><span class="mf">1.96</span><span class="o">*</span><span class="n">sqrt</span><span class="p">(</span><span class="n">variance</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">)),</span><span class="mi">4</span><span class="o">*</span><span class="p">(</span><span class="n">frequence</span><span class="o">+</span><span class="mf">1.96</span><span class="o">*</span><span class="n">sqrt</span><span class="p">(</span><span class="n">variance</span><span class="p">)</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="n">N</span><span class="p">))</span>
+</span></pre></div>
+</div>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="n">estimation</span> <span class="n">de</span> <span class="n">pi</span>  <span class="mf">2.96</span>
+</span><span data-line="2">
+</span><span data-line="3"><span class="n">intervalle</span> <span class="n">de</span> <span class="n">confiance</span> <span class="n">à</span> <span class="mi">95</span><span class="o">%</span>  <span class="mf">2.6161107527124465</span> <span class="mf">3.3038892472875534</span>
+</span></pre></div>
+</div>
+</section>
+</section>
+
+        </article><button class="back-to-top" type="button">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+  </svg>
+  <span>Back to top</span>
+</button><div class="navigation flex print:hidden"></div></div>
+    </div>
+  </main>
+</div>
+<footer class="sy-foot">
+  <div class="sy-foot-inner sy-container mx-auto">
+    <div class="sy-foot-reserved md:flex justify-between items-center">
+      <div class="sy-foot-copyright"><p>2019-2026, L. Decreusefond</p>
+  
+  <p>
+    Made with
+    
+    <a href="https://shibuya.lepture.com">Shibuya theme</a>.
+  </p>
+</div>
+      <div class="sy-foot-socials">
+  <a href="https://github.com/decreuse/site" aria-label="GitHub">
+    <iconify-icon icon="simple-icons:github"></iconify-icon>
+  </a></div>
+    </div>
+  </div>
+</footer>
+      <script src="../../_static/documentation_options.js?v=1fc8a8fd"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=f281be69"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script src="../../_static/shibuya.js?v=50760d75"></script>
+      <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"], ["$", "$"]], "displayMath": [["\\[", "\\]"], ["$$", "$$"]], "processEscapes": true, "macros": {"R": "\\mathbb{R}", "N": "\\mathbb{N}", "E": "\\mathbf{E}", "P": "\\mathbf{P}"}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="../../_static/vendor/mathjax/tex-mml-chtml.js?v=cadf963e"></script></body>
+</html>

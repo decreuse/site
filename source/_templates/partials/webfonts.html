@@ -1,0 +1,8 @@
+{# Override Shibuya's webfonts partial: Inter is served from _static/vendor,
+   so no request ever leaves the site for a font. #}
+<style>
+:root {
+  --sy-f-text: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+  --sy-f-heading: "Inter", var(--sy-f-sys), var(--sy-f-cjk), sans-serif;
+}
+</style>

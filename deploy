@@ -1,0 +1,10 @@
+#!/bin/sh
+USER=decreuse
+HOST=perso-decreuse.lxc.enst.fr
+DIR=www
+# might sometimes be empty!
+make html  & rsync -6  -avz --delete build/html/ decreuse@perso-decreuse.lxc.enst.fr:~/www
+
+# ou si ça marche pas
+#rsync -avz --delete build/html/ '[decreuse@2001:660:330f:2:2ff:aaff:fe00:2cfa]':~/www
+exit 0
