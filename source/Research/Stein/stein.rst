@@ -1,6 +1,8 @@
 .. module:: Stein
    :synopsis: Functional Stein's method
 
+.. rst-class:: hue-stein
+
 =============================================
 Stein's method: how good is an approximation?
 =============================================

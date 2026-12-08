@@ -15,24 +15,28 @@ specialists. I hope that they will make you want to open the papers.
    .. grid-item-card:: Stein's method
       :link: Stein/stein
       :link-type: doc
+      :class-card: hue-stein
 
       We like to replace a complicated model by a simple one. How large is the error?
 
    .. grid-item-card:: Malliavin calculus
       :link: Malliavin/mall
       :link-type: doc
+      :class-card: hue-mall
 
       What changes in a random result when we modify one of its ingredients?
 
    .. grid-item-card:: Random points, shapes and holes
       :link: Topology/topo
       :link-type: doc
+      :class-card: hue-topo
 
       Points which repel each other, networks made of groups, loops which look for holes.
 
    .. grid-item-card:: Wireless networks
       :link: Networks/networks
       :link-type: doc
+      :class-card: hue-net
 
       How many antennas or drones do we need when nothing is certain?
 

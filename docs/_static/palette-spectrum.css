@@ -1,0 +1,32 @@
+/* Palette "spectrum": blue, plum, teal, orange (Radix colours, dark mode included). */
+:root {
+  --stein: var(--blue-9, #0090ff);
+  --stein-ink: var(--blue-11, #0d74ce);
+  --stein-tint: var(--blue-3, #e6f4fe);
+  --stein-card: var(--stein-tint);
+  --stein-card-title: var(--stein-ink);
+  --stein-card-text: inherit;
+
+  --mall: var(--plum-9, #ab4aba);
+  --mall-ink: var(--plum-11, #953ea3);
+  --mall-tint: var(--plum-3, #fbebfb);
+  --mall-card: var(--mall-tint);
+  --mall-card-title: var(--mall-ink);
+  --mall-card-text: inherit;
+
+  --topo: var(--teal-9, #12a594);
+  --topo-ink: var(--teal-11, #008573);
+  --topo-tint: var(--teal-3, #e0f8f3);
+  --topo-card: var(--topo-tint);
+  --topo-card-title: var(--topo-ink);
+  --topo-card-text: inherit;
+
+  --net: var(--orange-9, #f76b15);
+  --net-ink: var(--orange-11, #cc4e00);
+  --net-tint: var(--orange-3, #ffefd6);
+  --net-card: var(--net-tint);
+  --net-card-title: var(--net-ink);
+  --net-card-text: inherit;
+
+  --ribbon: linear-gradient(90deg, var(--stein) 0 25%, var(--mall) 0 50%, var(--topo) 0 75%, var(--net) 0);
+}

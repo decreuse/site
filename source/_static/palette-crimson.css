@@ -1,0 +1,48 @@
+/* Palette "crimson": https://coolors.co/880d1e-dd2d4a-f26a8d-f49cbb-cbeef3
+   Darker or lighter shades are derived where the text must stay readable. */
+:root {
+  --stein: #880d1e;
+  --stein-ink: #880d1e;
+  --stein-tint: #f8ecee;
+  --stein-card: #880d1e;
+  --stein-card-title: #ffffff;
+  --stein-card-text: #fbe9ee;
+
+  --mall: #dd2d4a;
+  --mall-ink: #d02340;
+  --mall-tint: #fdecef;
+  --mall-card: #d62744;
+  --mall-card-title: #ffffff;
+  --mall-card-text: #ffffff;
+
+  --topo: #f26a8d;
+  --topo-ink: #b8396a;
+  --topo-tint: #fdebf2;
+  --topo-card: #f49cbb;
+  --topo-card-title: #880d1e;
+  --topo-card-text: #3d060e;
+
+  --net: #8ad3de;
+  --net-ink: #1b6b78;
+  --net-tint: #e8f8fa;
+  --net-card: #cbeef3;
+  --net-card-title: #1b6b78;
+  --net-card-text: #12353b;
+
+  --ribbon: linear-gradient(90deg, #880d1e 0 20%, #dd2d4a 0 40%, #f26a8d 0 60%, #f49cbb 0 80%, #cbeef3 0);
+}
+
+.dark {
+  --stein: #b5182f;
+  --stein-ink: #e8657a;
+  --stein-tint: #2b0f14;
+
+  --mall-ink: #ff8095;
+  --mall-tint: #38131b;
+
+  --topo-ink: #f49cbb;
+  --topo-tint: #35202a;
+
+  --net-ink: #cbeef3;
+  --net-tint: #14292d;
+}

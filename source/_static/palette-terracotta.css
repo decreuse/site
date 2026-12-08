@@ -1,0 +1,63 @@
+/* Palette "terracotta": https://coolors.co/335c67-fff3b0-e09f3e-9e2a2b-540b0e
+   Darker or lighter shades are derived where the text must stay readable. */
+:root {
+  --stein: #335c67;
+  --stein-ink: #335c67;
+  --stein-tint: #e9f0f2;
+  --stein-card: #335c67;
+  --stein-card-title: #fff3b0;
+  --stein-card-text: #f3f7f8;
+
+  --mall: #9e2a2b;
+  --mall-ink: #9e2a2b;
+  --mall-tint: #f9ebeb;
+  --mall-card: #9e2a2b;
+  --mall-card-title: #fff3b0;
+  --mall-card-text: #fdf3f3;
+
+  --topo: #e09f3e;
+  --topo-ink: #8f5c0f;
+  --topo-tint: #fcf2e2;
+  --topo-card: #e09f3e;
+  --topo-card-title: #540b0e;
+  --topo-card-text: #2e0608;
+
+  --net: #540b0e;
+  --net-ink: #540b0e;
+  --net-tint: #fff9d9;
+  --net-card: #fff3b0;
+  --net-card-title: #540b0e;
+  --net-card-text: #2e0608;
+
+  --ribbon: linear-gradient(90deg, #335c67 0 20%, #fff3b0 0 40%, #e09f3e 0 60%, #9e2a2b 0 80%, #540b0e 0);
+}
+
+/* The accent of the theme (menus, underlines) follows. */
+html[data-accent-color] {
+  --accent-9: #335c67;
+  --accent-10: #2a4d56;
+  --accent-11: #335c67;
+}
+
+.dark {
+  --stein: #5b91a0;
+  --stein-ink: #8dbcc9;
+  --stein-tint: #16272c;
+
+  --mall: #c23d3e;
+  --mall-ink: #ee8a86;
+  --mall-tint: #331416;
+
+  --topo-ink: #e9b363;
+  --topo-tint: #33240e;
+
+  --net: #fff3b0;
+  --net-ink: #fff3b0;
+  --net-tint: #2e2a16;
+}
+
+html.dark[data-accent-color] {
+  --accent-9: #5b91a0;
+  --accent-10: #6ea5b4;
+  --accent-11: #8dbcc9;
+}

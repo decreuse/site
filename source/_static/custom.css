@@ -186,3 +186,104 @@ p.paper-related {
   font-size: 0.92em;
   opacity: 0.85;
 }
+
+/* --- Colour -------------------------------------------------------------- */
+
+/* One colour per research theme. The colours themselves live in
+   palette-*.css; the palette is chosen in conf.py (SITE_PALETTE). */
+:root {
+  --hue: var(--stein);
+  --ink: var(--stein-ink);
+  --tint: var(--stein-tint);
+}
+
+.hue-stein {
+  --hue: var(--stein);
+  --ink: var(--stein-ink);
+  --tint: var(--stein-tint);
+  --card: var(--stein-card);
+  --card-title: var(--stein-card-title);
+  --card-text: var(--stein-card-text);
+}
+
+.hue-mall {
+  --hue: var(--mall);
+  --ink: var(--mall-ink);
+  --tint: var(--mall-tint);
+  --card: var(--mall-card);
+  --card-title: var(--mall-card-title);
+  --card-text: var(--mall-card-text);
+}
+
+.hue-topo {
+  --hue: var(--topo);
+  --ink: var(--topo-ink);
+  --tint: var(--topo-tint);
+  --card: var(--topo-card);
+  --card-title: var(--topo-card-title);
+  --card-text: var(--topo-card-text);
+}
+
+.hue-net {
+  --hue: var(--net);
+  --ink: var(--net-ink);
+  --tint: var(--net-tint);
+  --card: var(--net-card);
+  --card-title: var(--net-card-title);
+  --card-text: var(--net-card-text);
+}
+
+/* A ribbon with the colours of the palette at the very top of every page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 100;
+  background: var(--ribbon);
+}
+
+/* Cards. */
+.home-cards .sd-card[class*="hue-"] {
+  background: var(--card) !important;
+  color: var(--card-text);
+  border: 0;
+  border-top: 4px solid var(--hue);
+}
+
+.home-cards .sd-card[class*="hue-"] .sd-card-title {
+  color: var(--card-title);
+}
+
+.home-cards .sd-card[class*="hue-"] .sd-card-text {
+  color: var(--card-text);
+}
+
+/* Titles. */
+.yue h1::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 4px;
+  border-radius: 2px;
+  margin-top: 0.6rem;
+  background: var(--hue);
+}
+
+.yue h2 {
+  color: var(--ink);
+}
+
+/* Papers: the reference sits on a tinted panel of the theme's colour. */
+div.paper-ref {
+  background: var(--tint);
+  border-left-color: var(--hue);
+  border-radius: 0 8px 8px 0;
+  padding: 0.6rem 1rem;
+}
+
+/* Wherever a paper is mentioned, its link wears the colour of its theme. */
+.yue a[href*="stein.html"] { color: var(--stein-ink); text-decoration-color: var(--stein); }
+.yue a[href*="mall.html"] { color: var(--mall-ink); text-decoration-color: var(--mall); }
+.yue a[href*="topo.html"] { color: var(--topo-ink); text-decoration-color: var(--topo); }
+.yue a[href*="networks.html"] { color: var(--net-ink); text-decoration-color: var(--net); }

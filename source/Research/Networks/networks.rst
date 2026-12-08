@@ -1,3 +1,5 @@
+.. rst-class:: hue-net
+
 =================
 Wireless networks
 =================

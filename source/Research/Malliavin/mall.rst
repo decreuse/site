@@ -1,6 +1,8 @@
 .. module:: Malliavin
    :synopsis: Malliavin calculus references
 
+.. rst-class:: hue-mall
+
 ==============================================
 Malliavin calculus: differentiating randomness
 ==============================================

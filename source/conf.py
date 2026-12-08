@@ -71,7 +71,14 @@ html_theme = os.environ.get("SITE_THEME", "shibuya")
 html_title = "L. Decreusefond"
 html_short_title = "L. Decreusefond"
 html_static_path = ["_static"]
-html_css_files = ["vendor/inter/inter.css", "custom.css"]
+# Colours are selectable too: spectrum, crimson or terracotta (palette-*.css).
+#   SITE_PALETTE=spectrum make html
+site_palette = os.environ.get("SITE_PALETTE", "terracotta")
+html_css_files = [
+    "vendor/inter/inter.css",
+    f"palette-{site_palette}.css",
+    "custom.css",
+]
 html_favicon = "_static/tp_ipp.png"
 html_show_sphinx = False
 html_copy_source = False
@@ -112,7 +119,7 @@ if html_theme == "furo":
     }
 elif html_theme == "shibuya":
     html_theme_options = {
-        "accent_color": "blue",
+        "accent_color": {"crimson": "ruby"}.get(site_palette, "blue"),
         "globaltoc_expand_depth": 1,
         "github_url": "https://github.com/decreuse/site",
         "nav_links": [

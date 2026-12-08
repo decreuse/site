@@ -28,6 +28,7 @@ complexes and telecommunication networks.
    .. grid-item-card:: Research
       :link: Research/research
       :link-type: doc
+      :class-card: hue-stein
 
       Malliavin calculus, Stein's method, topology of random sets —
       with detailed descriptions of several papers, and open PhD projects.
@@ -35,6 +36,7 @@ complexes and telecommunication networks.
    .. grid-item-card:: Teaching
       :link: Teaching/teaching
       :link-type: doc
+      :class-card: hue-net
 
       Lecture notes, problem sets and course pages for students at
       Telecom Paris, ENSAE, MPRO, UM6P and Jiaotong.
@@ -42,6 +44,7 @@ complexes and telecommunication networks.
    .. grid-item-card:: Publications
       :link: publications
       :link-type: doc
+      :class-card: hue-topo
 
       Books and selected articles, with links to the complete
       and continuously updated lists.

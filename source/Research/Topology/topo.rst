@@ -1,6 +1,8 @@
 .. module:: Homology
    :synopsis: Point processes, topological algebra and applications to wireless systems
 
+.. rst-class:: hue-topo
+
 ===============================
 Random points, shapes and holes
 ===============================
