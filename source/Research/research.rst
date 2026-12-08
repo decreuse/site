@@ -34,7 +34,7 @@ specialists. I hope that they will make you want to open the papers.
       :link: Networks/networks
       :link-type: doc
 
-      How many antennas, drones or satellites do we need when nothing is certain?
+      How many antennas or drones do we need when nothing is certain?
 
 How the papers fit together
 ===========================
@@ -104,8 +104,7 @@ From theory to antennas
 The way to engineering is short. A phone
 :ref:`in the shadow of a building <paper-blockage>`,
 :ref:`a smart mirror on a wall <paper-ris>`, an operator who has to
-:ref:`choose the size of a network <paper-uplink>` or
-:ref:`of a satellite <paper-satellite>`, antennas which
+:ref:`choose the size of a network <paper-uplink>`, antennas which
 :ref:`share a channel <paper-tdd>`: all of them are described by random points
 or random landscapes.
 
@@ -120,7 +119,6 @@ The most recent first. Each title leads to a short summary and to the paper.
 - :ref:`Additive LePage representation and consequences <paper-lepage>`
 - :ref:`Malliavin structure for conditionally independent random variables <paper-conditional>`
 - :ref:`Stein's functional method for weakly dependent random variables <paper-weak>`
-- :ref:`Statistically Robust Resource Block Allocation for Satellite Communications <paper-satellite>`
 - :ref:`New approaches to CLT for stable random variables <paper-stable-clt>`
 - :ref:`Rate of convergence of the conditioned random walk towards the Brownian bridge <paper-bridge>`
 - :ref:`Convergence rate for the coupon collector's problem with Stein's method <paper-coupon>`

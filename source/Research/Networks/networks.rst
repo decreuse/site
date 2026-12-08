@@ -4,10 +4,10 @@ Wireless networks
 
 Where will the users be tomorrow? Where are the obstacles, and which antennas
 will disturb each other? Nobody knows, but an operator has to decide today how
-many antennas, drones or satellites must be bought. Probability is the natural
-tool to make such decisions, and the recipe is always the same: we describe
-the network by a random cloud of points, and then we look for a formula which
-is simple enough to be used by an engineer.
+many antennas or drones must be bought. Probability is the natural tool to
+make such decisions, and the recipe is always the same: we describe the
+network by a random cloud of points, and then we look for a formula which is
+simple enough to be used by an engineer.
 
 These papers apply the theory which is developed on the other pages, about
 :doc:`clouds of points <../Topology/topo>` and :doc:`the quality of
@@ -15,37 +15,6 @@ approximations <../Stein/stein>`. Conversely, several theoretical questions
 were born here.
 
 The papers are listed below, the most recent first.
-
-2026
-====
-
-.. _paper-satellite:
-
-How much capacity should we send to space?
-------------------------------------------
-
-.. rst-class:: paper-ref
-
-| **Statistically Robust Resource Block Allocation for Satellite Communications**
-| C. Manapragada, L. Decreusefond, P. Martins. Preprint, June 2026.
-| `Read it on HAL <https://hal.science/hal-05638541>`__
-
-Once a satellite has been launched, it is too late to find out that it is too
-small. And if it is too large, a lot of money has been wasted. The main
-unknown is the weather. Rain and clouds weaken the signal, so that every
-customer under the clouds needs more resources at the same time. How far do
-the customers suffer together? Nobody knows precisely, and this matters a lot.
-In one of our scenarios, the capacity which is required increases by about one
-half when bad conditions extend over the whole area instead of a few streets.
-We propose two ways to choose the capacity when this is taken into account.
-The first one relies on simulations. The second one is a formula which is
-cautious by design: it never underestimates the risk of overload.
-
-.. rst-class:: paper-related
-
-Related work:
-:ref:`Choosing the right size for a network <paper-uplink>`,
-:ref:`Swarms of drones <paper-uav>`.
 
 2024
 ====
@@ -103,7 +72,7 @@ service.
 
 Related work:
 :ref:`Crowds of unpredictable size <paper-das>`,
-:ref:`How much capacity should we send to space? <paper-satellite>`.
+:ref:`Choosing the right size for a network <paper-uplink>`.
 
 2022
 ====
@@ -165,7 +134,7 @@ are quick to compute.
 .. rst-class:: paper-related
 
 Related work:
-:ref:`How much capacity should we send to space? <paper-satellite>`,
+:ref:`Swarms of drones <paper-uav>`,
 :ref:`How random is a cloud of points? <paper-cox>`,
 :ref:`How far is a queue from its idealized version? <paper-queue>`.
 

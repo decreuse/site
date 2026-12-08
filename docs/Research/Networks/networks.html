@@ -89,24 +89,20 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
-<li><a class="reference internal" href="#id1">2026</a><ul>
-<li><a class="reference internal" href="#how-much-capacity-should-we-send-to-space">How much capacity should we send to space?</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#id2">2024</a><ul>
+<li><a class="reference internal" href="#id1">2024</a><ul>
 <li><a class="reference internal" href="#mirrors-for-mobile-phones">Mirrors for mobile phones</a></li>
 <li><a class="reference internal" href="#swarms-of-drones">Swarms of drones</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id3">2022</a><ul>
+<li><a class="reference internal" href="#id2">2022</a><ul>
 <li><a class="reference internal" href="#the-shadow-of-buildings">The shadow of buildings</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id4">2021</a><ul>
+<li><a class="reference internal" href="#id3">2021</a><ul>
 <li><a class="reference internal" href="#choosing-the-right-size-for-a-network">Choosing the right size for a network</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id5">2020</a><ul>
+<li><a class="reference internal" href="#id4">2020</a><ul>
 <li><a class="reference internal" href="#a-reversible-lane-for-data">A reversible lane for data</a></li>
 </ul>
 </li>
@@ -148,41 +144,17 @@ data-aria-dark="Switch to auto color mode">
 <h1>Wireless networks<a class="headerlink" href="#wireless-networks" title="Link to this heading">#</a></h1>
 <p>Where will the users be tomorrow? Where are the obstacles, and which antennas
 will disturb each other? Nobody knows, but an operator has to decide today how
-many antennas, drones or satellites must be bought. Probability is the natural
-tool to make such decisions, and the recipe is always the same: we describe
-the network by a random cloud of points, and then we look for a formula which
-is simple enough to be used by an engineer.</p>
+many antennas or drones must be bought. Probability is the natural tool to
+make such decisions, and the recipe is always the same: we describe the
+network by a random cloud of points, and then we look for a formula which is
+simple enough to be used by an engineer.</p>
 <p>These papers apply the theory which is developed on the other pages, about
 <a class="reference internal" href="../Topology/topo.html"><span class="doc">clouds of points</span></a> and <a class="reference internal" href="../Stein/stein.html"><span class="doc">the quality of
 approximations</span></a>. Conversely, several theoretical questions
 were born here.</p>
 <p>The papers are listed below, the most recent first.</p>
 <section id="id1">
-<h2>2026<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<section id="how-much-capacity-should-we-send-to-space">
-<span id="paper-satellite"></span><h3>How much capacity should we send to space?<a class="headerlink" href="#how-much-capacity-should-we-send-to-space" title="Link to this heading">#</a></h3>
-<div class="paper-ref line-block">
-<div class="line"><strong>Statistically Robust Resource Block Allocation for Satellite Communications</strong></div>
-<div class="line">C. Manapragada, L. Decreusefond, P. Martins. Preprint, June 2026.</div>
-<div class="line"><a class="reference external" href="https://hal.science/hal-05638541">Read it on HAL</a></div>
-</div>
-<p>Once a satellite has been launched, it is too late to find out that it is too
-small. And if it is too large, a lot of money has been wasted. The main
-unknown is the weather. Rain and clouds weaken the signal, so that every
-customer under the clouds needs more resources at the same time. How far do
-the customers suffer together? Nobody knows precisely, and this matters a lot.
-In one of our scenarios, the capacity which is required increases by about one
-half when bad conditions extend over the whole area instead of a few streets.
-We propose two ways to choose the capacity when this is taken into account.
-The first one relies on simulations. The second one is a formula which is
-cautious by design: it never underestimates the risk of overload.</p>
-<p class="paper-related">Related work:
-<a class="reference internal" href="#paper-uplink"><span class="std std-ref">Choosing the right size for a network</span></a>,
-<a class="reference internal" href="#paper-uav"><span class="std std-ref">Swarms of drones</span></a>.</p>
-</section>
-</section>
-<section id="id2">
-<h2>2024<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<h2>2024<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
 <section id="mirrors-for-mobile-phones">
 <span id="paper-ris"></span><h3>Mirrors for mobile phones<a class="headerlink" href="#mirrors-for-mobile-phones" title="Link to this heading">#</a></h3>
 <div class="paper-ref line-block">
@@ -222,11 +194,11 @@ points, and it is still simple enough to obtain formulas for the quality of
 service.</p>
 <p class="paper-related">Related work:
 <a class="reference internal" href="../Stein/stein.html#paper-das"><span class="std std-ref">Crowds of unpredictable size</span></a>,
-<a class="reference internal" href="#paper-satellite"><span class="std std-ref">How much capacity should we send to space?</span></a>.</p>
+<a class="reference internal" href="#paper-uplink"><span class="std std-ref">Choosing the right size for a network</span></a>.</p>
 </section>
 </section>
-<section id="id3">
-<h2>2022<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="id2">
+<h2>2022<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
 <section id="the-shadow-of-buildings">
 <span id="paper-blockage"></span><h3>The shadow of buildings<a class="headerlink" href="#the-shadow-of-buildings" title="Link to this heading">#</a></h3>
 <div class="paper-ref line-block">
@@ -250,8 +222,8 @@ antenna faster.</p>
 <a class="reference internal" href="../Topology/topo.html#paper-simplicial"><span class="std std-ref">A loop which looks for holes</span></a>.</p>
 </section>
 </section>
-<section id="id4">
-<h2>2021<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<section id="id3">
+<h2>2021<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
 <section id="choosing-the-right-size-for-a-network">
 <span id="paper-uplink"></span><h3>Choosing the right size for a network<a class="headerlink" href="#choosing-the-right-size-for-a-network" title="Link to this heading">#</a></h3>
 <div class="paper-ref line-block">
@@ -270,13 +242,13 @@ limit, their positions are nevertheless as simple as possible. Thanks to this
 result, we obtain the number of slices which are required, and bounds which
 are quick to compute.</p>
 <p class="paper-related">Related work:
-<a class="reference internal" href="#paper-satellite"><span class="std std-ref">How much capacity should we send to space?</span></a>,
+<a class="reference internal" href="#paper-uav"><span class="std std-ref">Swarms of drones</span></a>,
 <a class="reference internal" href="../Stein/stein.html#paper-cox"><span class="std std-ref">How random is a cloud of points?</span></a>,
 <a class="reference internal" href="../Stein/stein.html#paper-queue"><span class="std std-ref">How far is a queue from its idealized version?</span></a>.</p>
 </section>
 </section>
-<section id="id5">
-<h2>2020<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id4">
+<h2>2020<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
 <section id="a-reversible-lane-for-data">
 <span id="paper-tdd"></span><h3>A reversible lane for data<a class="headerlink" href="#a-reversible-lane-for-data" title="Link to this heading">#</a></h3>
 <div class="paper-ref line-block">
